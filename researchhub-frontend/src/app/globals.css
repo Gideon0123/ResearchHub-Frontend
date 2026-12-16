@@ -1,0 +1,327 @@
+@import "tailwindcss";
+:root {
+  --background: #f7f8fc;
+  --foreground: #172033;
+  --muted: #697386;
+  --line: #e8ebf2;
+  --primary: #5146e5;
+  --primary-dark: #3730a3;
+  --surface: #fff;
+  --sidebar: #111827;
+  --sidebar-muted: #9ca3af;
+  --success: #0f9f6e;
+  --warning: #d97706;
+  --danger: #dc2626;
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+::selection {
+  background: #dfe2ff;
+  color: #29236f;
+}
+.shell-grid {
+  background-image: radial-gradient(#d8dcef 0.7px, transparent 0.7px);
+  background-size: 18px 18px;
+}
+.glass {
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(18px);
+}
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: 0 2px 12px rgba(20, 28, 55, 0.025);
+}
+.btn-primary {
+  background: linear-gradient(135deg, #5b50ec, #4036c9);
+  color: white;
+  box-shadow: 0 8px 18px rgba(81, 70, 229, 0.2);
+}
+.btn-primary:hover {
+  filter: brightness(1.05);
+  transform: translateY(-1px);
+}
+.field {
+  width: 100%;
+  border: 1px solid #dfe3ed;
+  background: #fff;
+  border-radius: 11px;
+  padding: 11px 13px;
+  outline: none;
+  transition: 0.18s;
+}
+.field:focus {
+  border-color: #8179f0;
+  box-shadow: 0 0 0 3px rgba(99, 91, 229, 0.12);
+}
+.muted {
+  color: var(--muted);
+}
+.sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  color: #b6bfce;
+  font-size: 13px;
+  font-weight: 550;
+  transition: 0.16s;
+}
+.sidebar-link:hover {
+  background: #202b40;
+  color: white;
+}
+.sidebar-link.active {
+  background: linear-gradient(90deg, rgba(99, 91, 229, 0.28), rgba(99, 91, 229, 0.12));
+  color: #fff;
+  box-shadow: inset 2px 0 #8178ff;
+}
+.table-row:hover {
+  background: #fafbff;
+}
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: 4px 9px;
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: 0.01em;
+  background: #f1f3f8;
+  color: #475569;
+}
+.status-pill.success {
+  background: #e9f8f1;
+  color: #08784e;
+}
+.status-pill.warning {
+  background: #fff5df;
+  color: #a16207;
+}
+.status-pill.danger {
+  background: #fff0f0;
+  color: #b91c1c;
+}
+.status-pill.info {
+  background: #eef2ff;
+  color: #4338ca;
+}
+
+/* ResearchHub dark theme: charcoal surfaces, soft borders and readable contrast. */
+html.dark {
+  color-scheme: dark;
+  --background: #17191f;
+  --foreground: #e8eaf0;
+  --muted: #a0a6b4;
+  --line: #343843;
+  --surface: #22252d;
+  --sidebar: #111318;
+}
+html.dark body {
+  background: var(--background);
+  color: var(--foreground);
+}
+html.dark .shell-grid {
+  background-color: #1b1e25;
+  background-image: radial-gradient(#343945 0.7px, transparent 0.7px);
+}
+html.dark .glass {
+  background: rgba(34, 37, 45, 0.86);
+}
+html.dark .panel {
+  background: #22252d;
+  border-color: #343843;
+  box-shadow: 0 2px 14px rgba(0, 0, 0, 0.16);
+}
+
+/* Translate the project's existing Tailwind light utilities without requiring every page to be rewritten. */
+html.dark .bg-white {
+  background-color: #22252d !important;
+}
+html.dark .bg-white\/90 {
+  background-color: rgba(34, 37, 45, 0.92) !important;
+}
+html.dark .bg-white\/80 {
+  background-color: rgba(34, 37, 45, 0.84) !important;
+}
+html.dark .bg-slate-50,
+html.dark .bg-slate-50\/70 {
+  background-color: #292d36 !important;
+}
+html.dark .bg-slate-100 {
+  background-color: #30343e !important;
+}
+html.dark .bg-indigo-50 {
+  background-color: #302e50 !important;
+}
+html.dark .bg-indigo-100 {
+  background-color: #38365c !important;
+}
+html.dark .bg-emerald-50 {
+  background-color: #183a32 !important;
+}
+html.dark .bg-rose-50 {
+  background-color: #40272d !important;
+}
+html.dark .text-slate-950,
+html.dark .text-slate-900,
+html.dark .text-slate-800,
+html.dark .text-slate-700 {
+  color: #e7e9ef !important;
+}
+html.dark .text-slate-600 {
+  color: #c4c8d2 !important;
+}
+html.dark .text-slate-500 {
+  color: #a4aab8 !important;
+}
+html.dark .text-slate-400 {
+  color: #9299a8 !important;
+}
+html.dark .text-indigo-700,
+html.dark .text-indigo-800 {
+  color: #b8b4ff !important;
+}
+html.dark .border-slate-100,
+html.dark .border-slate-200,
+html.dark .border-slate-200\/80,
+html.dark .border-slate-300 {
+  border-color: #3a3f4b !important;
+}
+html.dark .divide-slate-100 > :not([hidden]) ~ :not([hidden]) {
+  border-color: #3a3f4b !important;
+}
+html.dark .table-row:hover {
+  background: #2b2f39;
+}
+html.dark .field,
+html.dark input:not([type="checkbox"]):not([type="radio"]),
+html.dark textarea,
+html.dark select {
+  background-color: #191c23;
+  color: #e8eaf0;
+  border-color: #414653;
+}
+html.dark .field::placeholder,
+html.dark input::placeholder,
+html.dark textarea::placeholder {
+  color: #818898;
+}
+html.dark .field:focus,
+html.dark input:focus,
+html.dark textarea:focus,
+html.dark select:focus {
+  border-color: #8179f0;
+}
+html.dark .shadow-sm {
+  --tw-shadow-color: rgba(0, 0, 0, 0.22);
+}
+html.dark .ring-slate-200 {
+  --tw-ring-color: #454b59;
+}
+html.dark [class~="hover:bg-slate-50"]:hover,
+html.dark [class~="hover:bg-slate-100"]:hover,
+html.dark [class~="hover:bg-white"]:hover {
+  background-color: #30343e !important;
+}
+html.dark [class~="from-[#24215c]"] {
+  --tw-gradient-from: #24215c;
+}
+html.dark .status-pill {
+  background: #30343e;
+  color: #c4c8d2;
+}
+html.dark .status-pill.success {
+  background: #183a32;
+  color: #78d8b4;
+}
+html.dark .status-pill.warning {
+  background: #45351e;
+  color: #f4c56f;
+}
+html.dark .status-pill.danger {
+  background: #40272d;
+  color: #ff9ca7;
+}
+html.dark .status-pill.info {
+  background: #302e50;
+  color: #b8b4ff;
+}
+
+html.dark .bg-amber-50 {
+  background-color: #3b3020 !important;
+}
+html.dark .bg-violet-50 {
+  background-color: #302b49 !important;
+}
+html.dark .bg-emerald-50 {
+  background-color: #183a32 !important;
+}
+html.dark .bg-rose-100 {
+  background-color: #492b33 !important;
+}
+html.dark .bg-indigo-50\/30 {
+  background-color: rgba(48, 46, 80, 0.38) !important;
+}
+html.dark .text-amber-600,
+html.dark .text-amber-700 {
+  color: #f3c56f !important;
+}
+html.dark .text-emerald-600,
+html.dark .text-emerald-700 {
+  color: #77d7b2 !important;
+}
+html.dark .text-rose-500,
+html.dark .text-rose-600 {
+  color: #ff9ca7 !important;
+}
+html.dark .text-violet-600 {
+  color: #c4b5fd !important;
+}
+html.dark .border-amber-100,
+html.dark .border-amber-200,
+html.dark .border-indigo-100,
+html.dark .border-rose-100 {
+  border-color: #454050 !important;
+}
+html.dark .message-bubble-received {
+  background: #ffffff !important;
+  color: #344054 !important;
+  border-color: #e5e7eb !important;
+}
+html.dark .message-bubble-sent {
+  background: #2563eb !important;
+  color: #ffffff !important;
+}
+
+html.dark .landing-root {
+  background: #17191f !important;
+  color: #e8eaf0 !important;
+}
+html.dark .landing-preview-bg {
+  background: #1b1e25 !important;
+}
+html.dark .landing-root .bg-indigo-100\/70 {
+  background-color: rgba(67, 56, 202, 0.22) !important;
+}
+
+html.dark .workspace-loading {
+  background: #17191f !important;
+}

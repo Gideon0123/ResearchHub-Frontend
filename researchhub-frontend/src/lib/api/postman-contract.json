@@ -1,0 +1,3149 @@
+{
+  "source": "Final-Year-Project.postman_collection.json",
+  "schema": "Postman Collection v2.1",
+  "note": "Safe contract inventory: paths, methods, request field names and response field names only; example values and credentials intentionally omitted.",
+  "routes": [
+    {
+      "folder": "AUTH-ENDPOINTS / USERS",
+      "name": "Update-UserRoles",
+      "method": "PATCH",
+      "path": "/auth/users/9/role",
+      "idempotent": false,
+      "queryParams": [],
+      "bodyFields": [
+        "role"
+      ],
+      "responses": [
+        {
+          "name": "Update-UserRoles",
+          "code": 200,
+          "topLevelFields": [
+            "success",
+            "message",
+            "status",
+            "data",
+            "path",
+            "traceId",
+            "timestamp"
+          ],
+          "dataFields": [
+            "userId",
+            "firstName",
+            "lastName",
+            "email",
+            "username",
+            "phoneNo",
+            "role",
+            "status",
+            "accountNonLocked"
+          ]
+        }
+      ]
+    },
+    {
+      "folder": "AUTH-ENDPOINTS / USERS",
+      "name": "Search-Student(ADMIN)",
+      "method": "GET",
+      "path": "/admin/users/search?keyword=Science",
+      "idempotent": false
+    },
+    {
+      "folder": "AUTH-ENDPOINTS / USERS",
+      "name": "Suspend-Student",
+      "method": "PATCH",
+      "path": "/admin/users/9/suspend",
+      "idempotent": false,
+      "queryParams": [],
+      "bodyFields": [
+        "days"
+      ],
+      "responses": [
+        {
+          "name": "Suspend-Student",
+          "code": 200,
+          "topLevelFields": [
+            "success",
+            "message",
+            "status",
+            "data",
+            "path",
+            "traceId",
+            "timestamp"
+          ],
+          "dataFields": [
+            "user",
+            "suspended",
+            "suspendedUntil"
+          ]
+        }
+      ]
+    },
+    {
+      "folder": "AUTH-ENDPOINTS / USERS",
+      "name": "Fetch-All-Students",
+      "method": "GET",
+      "path": "/users?page=2&size=10",
+      "idempotent": false
+    },
+    {
+      "folder": "AUTH-ENDPOINTS / USERS",
+      "name": "Fetch-Student-By-ID(ADMIN)",
+      "method": "GET",
+      "path": "/admin/users/9",
+      "idempotent": false,
+      "queryParams": [],
+      "bodyFields": [],
+      "responses": [
+        {
+          "name": "Fetch-Student-By-ID(ADMIN)",
+          "code": 200,
+          "topLevelFields": [
+            "success",
+            "message",
+            "status",
+            "data",
+            "path",
+            "traceId",
+            "timestamp"
+          ],
+          "dataFields": [
+            "id",
+            "firstName",
+            "lastName",
+            "email",
+            "username",
+            "phoneNo",
+            "role",
+            "department",
+            "faculty",
+            "institution",
+            "status",
+            "emailVerified",
+            "accountNonLocked",
+            "registeredAt"
+          ]
+        }
+      ]
+    },
+    {
+      "folder": "AUTH-ENDPOINTS / USERS",
+      "name": "Unlock-User",
+      "method": "PATCH",
+      "path": "/admin/users/5/unlock",
+      "idempotent": false,
+      "queryParams": [],
+      "bodyFields": [],
+      "responses": [
+        {
+          "name": "Unlock-User",
+          "code": 200
+        }
+      ]
+    },
+    {
+      "folder": "AUTH-ENDPOINTS / USERS",
+      "name": "Disable-User",
+      "method": "PATCH",
+      "path": "/admin/users/9/disable",
+      "idempotent": false,
+      "queryParams": [],
+      "bodyFields": [],
+      "responses": [
+        {
+          "name": "Disable-User",
+          "code": 200
+        }
+      ]
+    },
+    {
+      "folder": "AUTH-ENDPOINTS / USERS",
+      "name": "Enable-User",
+      "method": "PATCH",
+      "path": "/admin/users/9/enable",
+      "idempotent": false,
+      "queryParams": [],
+      "bodyFields": [],
+      "responses": [
+        {
+          "name": "Enable-User",
+          "code": 200
+        }
+      ]
+    },
+    {
+      "folder": "AUTH-ENDPOINTS / USERS",
+      "name": "Lock-User",
+      "method": "PATCH",
+      "path": "/admin/users/5/lock",
+      "idempotent": false,
+      "queryParams": [],
+      "bodyFields": [],
+      "responses": [
+        {
+          "name": "Lock-User",
+          "code": 200
+        }
+      ]
+    },
+    {
+      "folder": "AUTH-ENDPOINTS / USERS",
+      "name": "Update-User",
+      "method": "PUT",
+      "path": "/users/9",
+      "idempotent": false,
+      "queryParams": [],
+      "bodyFields": [
+        "username",
+        "lastName"
+      ],
+      "responses": [
+        {
+          "name": "Update-User",
+          "code": 200,
+          "topLevelFields": [
+            "success",
+            "message",
+            "status",
+            "data",
+            "path",
+            "traceId",
+            "timestamp"
+          ],
+          "dataFields": [
+            "user",
+            "verificationToken"
+          ]
+        }
+      ]
+    },
+    {
+      "folder": "AUTH-ENDPOINTS / USERS",
+      "name": "Delete-User",
+      "method": "DELETE",
+      "path": "/users/9",
+      "idempotent": false,
+      "queryParams": [],
+      "bodyFields": [],
+      "responses": []
+    },
+    {
+      "folder": "AUTH-ENDPOINTS",
+      "name": "Login-Student",
+      "method": "POST",
+      "path": "/auth/login",
+      "idempotent": false,
+      "queryParams": [],
+      "bodyFields": [
+        "email",
+        "password"
+      ],
+      "responses": [
+        {
+          "name": "Login-Student",
+          "code": 200,
+          "topLevelFields": [
+            "success",
+            "message",
+            "status",
+            "data",
+            "path",
+            "traceId",
+            "timestamp"
+          ],
+          "dataFields": [
+            "authResponse",
+            "userResponse"
+          ]
+        }
+      ]
+    },
+    {
+      "folder": "AUTH-ENDPOINTS",
+      "name": "Logout-Student",
+      "method": "POST",
+      "path": "/auth/logout",
+      "idempotent": false,
+      "queryParams": [],
+      "bodyFields": [],
+      "responses": [
+        {
+          "name": "Logout-Student",
+          "code": 200,
+          "topLevelFields": [
+            "success",
+            "message",
+            "status",
+            "path",
+            "traceId",
+            "timestamp"
+          ]
+        }
+      ]
+    },
+    {
+      "folder": "AUTH-ENDPOINTS",
+      "name": "Verify-Email",
+      "method": "GET",
+      "path": "/auth/verify-email?token=4694c8e1-2abf-47d8-b43e-56f350016957",
+      "idempotent": false
+    },
+    {
+      "folder": "AUTH-ENDPOINTS",
+      "name": "Logout-All-Student",
+      "method": "POST",
+      "path": "/auth/logout-all",
+      "idempotent": false,
+      "queryParams": [],
+      "bodyFields": [],
+      "responses": [
+        {
+          "name": "Logout-All-Student",
+          "code": null,
+          "topLevelFields": [
+            "success",
+            "message",
+            "status",
+            "path",
+            "traceId",
+            "timestamp"
+          ]
+        }
+      ]
+    },
+    {
+      "folder": "AUTH-ENDPOINTS",
+      "name": "Change-Password",
+      "method": "POST",
+      "path": "/auth/change-password",
+      "idempotent": false,
+      "queryParams": [],
+      "bodyFields": [
+        "oldPassword",
+        "newPassword"
+      ],
+      "responses": [
+        {
+          "name": "Change-Password",
+          "code": null,
+          "topLevelFields": [
+            "success",
+            "message",
+            "status",
+            "path",
+            "traceId",
+            "timestamp"
+          ]
+        }
+      ]
+    },
+    {
+      "folder": "AUTH-ENDPOINTS",
+      "name": "get-Current-User",
+      "method": "GET",
+      "path": "/auth/me",
+      "idempotent": false,
+      "queryParams": [],
+      "bodyFields": [],
+      "responses": [
+        {
+          "name": "get-Current-User",
+          "code": 200,
+          "topLevelFields": [
+            "success",
+            "message",
+            "status",
+            "data",
+            "path",
+            "traceId",
+            "timestamp"
+          ],
+          "dataFields": [
+            "id",
+            "firstName",
+            "lastName",
+            "email",
+            "username",
+            "phoneNo",
+            "role",
+            "department",
+            "faculty",
+            "institution",
+            "status",
+            "emailVerified",
+            "accountNonLocked",
+            "registeredAt"
+          ]
+        }
+      ]
+    },
+    {
+      "folder": "AUTH-ENDPOINTS",
+      "name": "Resend-Verification",
+      "method": "POST",
+      "path": "/auth/resend-verification",
+      "idempotent": false,
+      "queryParams": [],
+      "bodyFields": [
+        "email"
+      ],
+      "responses": [
+        {
+          "name": "Resend-Verification",
+          "code": 200,
+          "topLevelFields": [
+            "success",
+            "message",
+            "status",
+            "data",
+            "path",
+            "traceId",
+            "timestamp"
+          ]
+        }
+      ]
+    },
+    {
+      "folder": "AUTH-ENDPOINTS",
+      "name": "Forgot-Password(Token Sent)",
+      "method": "POST",
+      "path": "/auth/forgot-password",
+      "idempotent": false,
+      "queryParams": [],
+      "bodyFields": [
+        "email"
+      ],
+      "responses": [
+        {
+          "name": "Forgot-Password(Token Sent)",
+          "code": 200,
+          "topLevelFields": [
+            "success",
+            "message",
+            "status",
+            "data",
+            "path",
+            "traceId",
+            "timestamp"
+          ]
+        }
+      ]
+    },
+    {
+      "folder": "AUTH-ENDPOINTS",
+      "name": "Reset-Password",
+      "method": "POST",
+      "path": "/auth/reset-password",
+      "idempotent": false,
+      "queryParams": [],
+      "bodyFields": [
+        "token",
+        "newPassword"
+      ],
+      "responses": [
+        {
+          "name": "Reset-Password",
+          "code": null,
+          "topLevelFields": [
+            "success",
+            "message",
+            "status",
+            "path",
+            "traceId",
+            "timestamp"
+          ]
+        }
+      ]
+    },
+    {
+      "folder": "AUTH-ENDPOINTS",
+      "name": "Refresh",
+      "method": "POST",
+      "path": "/auth/refresh-token",
+      "idempotent": false,
+      "queryParams": [],
+      "bodyFields": [],
+      "responses": [
+        {
+          "name": "Refresh",
+          "code": 200,
+          "topLevelFields": [
+            "success",
+            "message",
+            "status",
+            "data",
+            "path",
+            "traceId",
+            "timestamp"
+          ],
+          "dataFields": [
+            "authResponse",
+            "userResponse"
+          ]
+        }
+      ]
+    },
+    {
+      "folder": "AUTH-ENDPOINTS",
+      "name": "Register-User",
+      "method": "POST",
+      "path": "/auth/register",
+      "idempotent": false,
+      "queryParams": [],
+      "bodyFields": [
+        "firstName",
+        "lastName",
+        "username",
+        "email",
+        "password",
+        "phoneNo",
+        "department",
+        "faculty;",
+        "institution"
+      ],
+      "responses": []
+    },
+    {
+      "folder": "RESEARCH-ENDPOINTS / RESEARCH-CATEGORIES",
+      "name": "Get-All-Paged-Categories",
+      "method": "GET",
+      "path": "/research/categories?page=3&size=4",
+      "idempotent": false
+    },
+    {
+      "folder": "RESEARCH-ENDPOINTS / RESEARCH-CATEGORIES",
+      "name": "Create-Category",
+      "method": "POST",
+      "path": "/research/categories",
+      "idempotent": true,
+      "queryParams": [],
+      "bodyFields": [
+        "name",
+        "description"
+      ],
+      "responses": [
+        {
+          "name": "Create-Category",
+          "code": 200,
+          "topLevelFields": [
+            "success",
+            "message",
+            "status",
+            "data",
+            "path",
+            "traceId",
+            "timestamp"
+          ],
+          "dataFields": [
+            "id",
+            "name",
+            "description"
+          ]
+        }
+      ]
+    },
+    {
+      "folder": "RESEARCH-ENDPOINTS / RESEARCH-CATEGORIES",
+      "name": "Fetch-Category",
+      "method": "GET",
+      "path": "/research/categories/12",
+      "idempotent": false,
+      "queryParams": [],
+      "bodyFields": [],
+      "responses": [
+        {
+          "name": "Fetch-Category",
+          "code": 200,
+          "topLevelFields": [
+            "success",
+            "message",
+            "status",
+            "data",
+            "path",
+            "traceId",
+            "timestamp"
+          ],
+          "dataFields": [
+            "id",
+            "name",
+            "description"
+          ]
+        }
+      ]
+    },
+    {
+      "folder": "RESEARCH-ENDPOINTS / RESEARCH-CATEGORIES",
+      "name": "Update-Category",
+      "method": "PUT",
+      "path": "/research/categories/25",
+      "idempotent": true,
+      "queryParams": [],
+      "bodyFields": [
+        "name",
+        "description"
+      ],
+      "responses": [
+        {
+          "name": "Update-Category",
+          "code": 200,
+          "topLevelFields": [
+            "success",
+            "message",
+            "status",
+            "data",
+            "path",
+            "traceId",
+            "timestamp"
+          ],
+          "dataFields": [
+            "id",
+            "name",
+            "description"
+          ]
+        }
+      ]
+    },
+    {
+      "folder": "RESEARCH-ENDPOINTS / RESEARCH-CATEGORIES",
+      "name": "Delete-Category",
+      "method": "DELETE",
+      "path": "/research/categories/24",
+      "idempotent": false,
+      "queryParams": [],
+      "bodyFields": [],
+      "responses": [
+        {
+          "name": "Delete-Category",
+          "code": 204
+        }
+      ]
+    },
+    {
+      "folder": "RESEARCH-ENDPOINTS / RESEARCH-CATEGORIES",
+      "name": "Search-category",
+      "method": "GET",
+      "path": "/research/categories/search?page=1&size=5",
+      "idempotent": false
+    },
+    {
+      "folder": "RESEARCH-ENDPOINTS / RESEARCH-PAPER",
+      "name": "Create-Research-Paper",
+      "method": "POST",
+      "path": "/research/papers",
+      "idempotent": true,
+      "queryParams": [],
+      "bodyFields": [
+        "title",
+        "abstractText",
+        "keywords",
+        "categoryId",
+        "visibility"
+      ],
+      "responses": [
+        {
+          "name": "Create-Research-Paper",
+          "code": 201,
+          "topLevelFields": [
+            "success",
+            "message",
+            "status",
+            "data",
+            "path",
+            "traceId",
+            "timestamp"
+          ],
+          "dataFields": [
+            "id",
+            "title",
+            "abstractText",
+            "keywords",
+            "authorId",
+            "authorName",
+            "authorEmail",
+            "institution",
+            "faculty",
+            "department",
+            "category",
+            "fileName",
+            "contentType",
+            "fileSize",
+            "storageKey",
+            "status",
+            "visibility",
+            "versionNumber",
+            "reviewerId",
+            "submittedAt",
+            "publishedAt",
+            "reviewAssignedAt",
+            "reviewCompletedAt",
+            "downloadCount",
+            "viewCount",
+            "createdAt",
+            "updatedAt"
+          ]
+        }
+      ]
+    },
+    {
+      "folder": "RESEARCH-ENDPOINTS / RESEARCH-PAPER",
+      "name": "Fetch-All-Research-Papers",
+      "method": "GET",
+      "path": "/research/papers",
+      "idempotent": false,
+      "queryParams": [],
+      "bodyFields": [],
+      "responses": [
+        {
+          "name": "Fetch-All-Research-Papers",
+          "code": 200,
+          "topLevelFields": [
+            "success",
+            "message",
+            "status",
+            "data",
+            "path",
+            "traceId",
+            "timestamp"
+          ],
+          "dataFields": [
+            "content",
+            "first",
+            "last",
+            "page",
+            "size",
+            "totalElements",
+            "totalPages"
+          ]
+        }
+      ]
+    },
+    {
+      "folder": "RESEARCH-ENDPOINTS / RESEARCH-PAPER",
+      "name": "Fetch-Research-Paper",
+      "method": "GET",
+      "path": "/research/papers/4",
+      "idempotent": false,
+      "queryParams": [],
+      "bodyFields": [],
+      "responses": [
+        {
+          "name": "Fetch-Research-Paper",
+          "code": 200,
+          "topLevelFields": [
+            "success",
+            "message",
+            "status",
+            "data",
+            "path",
+            "traceId",
+            "timestamp"
+          ],
+          "dataFields": [
+            "id",
+            "title",
+            "abstractText",
+            "keywords",
+            "authorId",
+            "authorName",
+            "authorEmail",
+            "institution",
+            "faculty",
+            "department",
+            "category",
+            "fileName",
+            "contentType",
+            "fileSize",
+            "storageKey",
+            "status",
+            "visibility",
+            "versionNumber",
+            "reviewerId",
+            "submittedAt",
+            "publishedAt",
+            "reviewAssignedAt",
+            "reviewCompletedAt",
+            "downloadCount",
+            "viewCount",
+            "createdAt",
+            "updatedAt"
+          ]
+        }
+      ]
+    },
+    {
+      "folder": "RESEARCH-ENDPOINTS / RESEARCH-PAPER",
+      "name": "Fetch-My-Research-Papers",
+      "method": "GET",
+      "path": "/research/papers/my-papers",
+      "idempotent": false,
+      "queryParams": [],
+      "bodyFields": [],
+      "responses": [
+        {
+          "name": "Fetch-My-Research-Papers",
+          "code": 200,
+          "topLevelFields": [
+            "success",
+            "message",
+            "status",
+            "data",
+            "path",
+            "traceId",
+            "timestamp"
+          ],
+          "dataFields": [
+            "content",
+            "first",
+            "last",
+            "page",
+            "size",
+            "totalElements",
+            "totalPages"
+          ]
+        }
+      ]
+    },
+    {
+      "folder": "RESEARCH-ENDPOINTS / RESEARCH-PAPER",
+      "name": "Update-Research-Paper",
+      "method": "PUT",
+      "path": "/research/papers/3",
+      "idempotent": true,
+      "queryParams": [],
+      "bodyFields": [
+        "title",
+        "abstractText",
+        "keywords",
+        "categoryId",
+        "visibility"
+      ],
+      "responses": [
+        {
+          "name": "Update-Research-Paper",
+          "code": 200,
+          "topLevelFields": [
+            "success",
+            "message",
+            "status",
+            "data",
+            "path",
+            "traceId",
+            "timestamp"
+          ],
+          "dataFields": [
+            "id",
+            "title",
+            "abstractText",
+            "keywords",
+            "authorId",
+            "authorName",
+            "authorEmail",
+            "institution",
+            "faculty",
+            "department",
+            "category",
+            "fileName",
+            "contentType",
+            "fileSize",
+            "storageKey",
+            "status",
+            "visibility",
+            "versionNumber",
+            "reviewerId",
+            "submittedAt",
+            "publishedAt",
+            "reviewAssignedAt",
+            "reviewCompletedAt",
+            "downloadCount",
+            "viewCount",
+            "createdAt",
+            "updatedAt"
+          ]
+        }
+      ]
+    },
+    {
+      "folder": "RESEARCH-ENDPOINTS / RESEARCH-PAPER",
+      "name": "Delete-Research-Paper",
+      "method": "DELETE",
+      "path": "/research/papers/3",
+      "idempotent": false,
+      "queryParams": [],
+      "bodyFields": [],
+      "responses": [
+        {
+          "name": "Delete-Research-Paper",
+          "code": 200,
+          "topLevelFields": [
+            "success",
+            "message",
+            "status",
+            "path",
+            "traceId",
+            "timestamp"
+          ]
+        }
+      ]
+    },
+    {
+      "folder": "RESEARCH-ENDPOINTS / RESEARCH-PAPER",
+      "name": "Submit-Research-Paper",
+      "method": "PATCH",
+      "path": "/research/papers/4/submit",
+      "idempotent": true,
+      "queryParams": [],
+      "bodyFields": [],
+      "responses": [
+        {
+          "name": "Submit-Research-Paper",
+          "code": 200,
+          "topLevelFields": [
+            "success",
+            "message",
+            "status",
+            "data",
+            "path",
+            "traceId",
+            "timestamp"
+          ],
+          "dataFields": [
+            "id",
+            "title",
+            "abstractText",
+            "keywords",
+            "authorId",
+            "authorName",
+            "authorEmail",
+            "institution",
+            "faculty",
+            "department",
+            "category",
+            "fileName",
+            "contentType",
+            "fileSize",
+            "storageKey",
+            "status",
+            "visibility",
+            "versionNumber",
+            "reviewerId",
+            "submittedAt",
+            "publishedAt",
+            "reviewAssignedAt",
+            "reviewCompletedAt",
+            "downloadCount",
+            "viewCount",
+            "createdAt",
+            "updatedAt"
+          ]
+        }
+      ]
+    },
+    {
+      "folder": "RESEARCH-ENDPOINTS / RESEARCH-PAPER",
+      "name": "Search-Research-Paper",
+      "method": "GET",
+      "path": "/research/papers/search",
+      "idempotent": false,
+      "queryParams": [],
+      "bodyFields": [],
+      "responses": [
+        {
+          "name": "Search-Research-Paper",
+          "code": 200,
+          "topLevelFields": [
+            "success",
+            "message",
+            "status",
+            "data",
+            "path",
+            "traceId",
+            "timestamp"
+          ],
+          "dataFields": [
+            "content",
+            "first",
+            "last",
+            "page",
+            "size",
+            "totalElements",
+            "totalPages"
+          ]
+        }
+      ]
+    },
+    {
+      "folder": "RESEARCH-ENDPOINTS / RESEARCH-PAPER",
+      "name": "Upload-Research-Paper",
+      "method": "POST",
+      "path": "/research/papers/4/upload",
+      "idempotent": true,
+      "queryParams": [],
+      "bodyFields": [
+        "file"
+      ],
+      "responses": [
+        {
+          "name": "Upload-Research-Paper",
+          "code": 200,
+          "topLevelFields": [
+            "success",
+            "message",
+            "status",
+            "data",
+            "path",
+            "traceId",
+            "timestamp"
+          ],
+          "dataFields": [
+            "paperId",
+            "fileName",
+            "contentType",
+            "fileSize",
+            "versionNumber",
+            "storageKey"
+          ]
+        }
+      ]
+    },
+    {
+      "folder": "RESEARCH-ENDPOINTS / RESEARCH-PAPER",
+      "name": "Download-Research-Paper",
+      "method": "GET",
+      "path": "/research/papers/3/download",
+      "idempotent": false,
+      "queryParams": [],
+      "bodyFields": [],
+      "responses": []
+    },
+    {
+      "folder": "RESEARCH-ENDPOINTS / RESEARCH-PAPER",
+      "name": "Delete-Research-Paper-file",
+      "method": "DELETE",
+      "path": "/research/papers/4/file",
+      "idempotent": true,
+      "queryParams": [],
+      "bodyFields": [],
+      "responses": [
+        {
+          "name": "Delete-Research-Paper",
+          "code": 200,
+          "topLevelFields": [
+            "success",
+            "message",
+            "status",
+            "data",
+            "path",
+            "traceId",
+            "timestamp"
+          ],
+          "dataFields": [
+            "id",
+            "title",
+            "abstractText",
+            "keywords",
+            "authorId",
+            "authorName",
+            "authorEmail",
+            "institution",
+            "faculty",
+            "department",
+            "category",
+            "fileName",
+            "contentType",
+            "fileSize",
+            "storageKey",
+            "status",
+            "visibility",
+            "versionNumber",
+            "reviewerId",
+            "submittedAt",
+            "publishedAt",
+            "reviewAssignedAt",
+            "reviewCompletedAt",
+            "downloadCount",
+            "viewCount",
+            "createdAt",
+            "updatedAt"
+          ]
+        }
+      ]
+    },
+    {
+      "folder": "RESEARCH-ENDPOINTS / RESEARCH-PAPER",
+      "name": "Fetch-Papers-By-AuthorID",
+      "method": "GET",
+      "path": "/research/papers/author/3",
+      "idempotent": false,
+      "queryParams": [],
+      "bodyFields": [],
+      "responses": [
+        {
+          "name": "Fetch-Papers-By-AuthorID",
+          "code": 200,
+          "topLevelFields": [
+            "success",
+            "message",
+            "status",
+            "data",
+            "path",
+            "traceId",
+            "timestamp"
+          ],
+          "dataFields": [
+            "content",
+            "first",
+            "last",
+            "page",
+            "size",
+            "totalElements",
+            "totalPages"
+          ]
+        }
+      ]
+    },
+    {
+      "folder": "RESEARCH-ENDPOINTS / RESEARCH-PAPER",
+      "name": "Assign-Reviewer",
+      "method": "PATCH",
+      "path": "/research/papers/4/assign-reviewer",
+      "idempotent": true,
+      "queryParams": [],
+      "bodyFields": [
+        "reviewerId"
+      ],
+      "responses": [
+        {
+          "name": "Assign-Reviewer",
+          "code": 200,
+          "topLevelFields": [
+            "success",
+            "message",
+            "status",
+            "data",
+            "path",
+            "traceId",
+            "timestamp"
+          ],
+          "dataFields": [
+            "id",
+            "title",
+            "abstractText",
+            "keywords",
+            "authorId",
+            "authorName",
+            "authorEmail",
+            "institution",
+            "faculty",
+            "department",
+            "category",
+            "fileName",
+            "contentType",
+            "fileSize",
+            "storageKey",
+            "status",
+            "visibility",
+            "versionNumber",
+            "reviewerId",
+            "submittedAt",
+            "publishedAt",
+            "reviewAssignedAt",
+            "reviewCompletedAt",
+            "downloadCount",
+            "viewCount",
+            "createdAt",
+            "updatedAt"
+          ]
+        }
+      ]
+    },
+    {
+      "folder": "RESEARCH-ENDPOINTS / RESEARCH-PAPER",
+      "name": "Change-Status",
+      "method": "PATCH",
+      "path": "/research/papers/4/status",
+      "idempotent": true,
+      "queryParams": [],
+      "bodyFields": [
+        "status"
+      ],
+      "responses": [
+        {
+          "name": "Change-Status",
+          "code": 200,
+          "topLevelFields": [
+            "success",
+            "message",
+            "status",
+            "data",
+            "path",
+            "traceId",
+            "timestamp"
+          ],
+          "dataFields": [
+            "id",
+            "title",
+            "abstractText",
+            "keywords",
+            "authorId",
+            "authorName",
+            "authorEmail",
+            "institution",
+            "faculty",
+            "department",
+            "category",
+            "fileName",
+            "contentType",
+            "fileSize",
+            "storageKey",
+            "status",
+            "visibility",
+            "versionNumber",
+            "reviewerId",
+            "submittedAt",
+            "publishedAt",
+            "reviewAssignedAt",
+            "reviewCompletedAt",
+            "downloadCount",
+            "viewCount",
+            "createdAt",
+            "updatedAt"
+          ]
+        }
+      ]
+    },
+    {
+      "folder": "RESEARCH-ENDPOINTS / RESEARCH-PAPER",
+      "name": "Fetch-Research-Paper-Summary",
+      "method": "GET",
+      "path": "/research/papers/4/summary",
+      "idempotent": false,
+      "queryParams": [],
+      "bodyFields": [],
+      "responses": [
+        {
+          "name": "Fetch-Research-Paper-Summary",
+          "code": 200,
+          "topLevelFields": [
+            "success",
+            "message",
+            "status",
+            "data"
+          ],
+          "dataFields": [
+            "id",
+            "authorId",
+            "authorEmail",
+            "title",
+            "status",
+            "revisionNumber"
+          ]
+        }
+      ]
+    },
+    {
+      "folder": "RESEARCH-ENDPOINTS / RESEARCH-PAPER",
+      "name": "Fetch-Paper-MetaData",
+      "method": "GET",
+      "path": "/research/papers/4/file/metadata",
+      "idempotent": false,
+      "queryParams": [],
+      "bodyFields": [],
+      "responses": [
+        {
+          "name": "Fetch-Paper-MetaData",
+          "code": 200,
+          "topLevelFields": [
+            "success",
+            "message",
+            "status",
+            "data",
+            "path",
+            "traceId",
+            "timestamp"
+          ],
+          "dataFields": [
+            "paperId",
+            "fileName",
+            "contentType",
+            "fileSize"
+          ]
+        }
+      ]
+    },
+    {
+      "folder": "RESEARCH-ENDPOINTS / RESEARCH-PAPER",
+      "name": "Publish-Paper(Admin\\Researcher)",
+      "method": "PATCH",
+      "path": "/research/papers/4/publish",
+      "idempotent": true,
+      "queryParams": [],
+      "bodyFields": [],
+      "responses": [
+        {
+          "name": "Publish-Paper(Admin\\Researcher)",
+          "code": 200,
+          "topLevelFields": [
+            "success",
+            "message",
+            "status",
+            "data",
+            "path",
+            "traceId",
+            "timestamp"
+          ],
+          "dataFields": [
+            "id",
+            "title",
+            "abstractText",
+            "keywords",
+            "authorId",
+            "authorName",
+            "authorEmail",
+            "institution",
+            "faculty",
+            "department",
+            "category",
+            "fileName",
+            "contentType",
+            "fileSize",
+            "storageKey",
+            "status",
+            "visibility",
+            "versionNumber",
+            "reviewerId",
+            "submittedAt",
+            "publishedAt",
+            "reviewAssignedAt",
+            "reviewCompletedAt",
+            "downloadCount",
+            "viewCount",
+            "createdAt",
+            "updatedAt"
+          ]
+        }
+      ]
+    },
+    {
+      "folder": "REVIEW-ENDPOINTS",
+      "name": "Assign-Reviewer",
+      "method": "POST",
+      "path": "/review/assign",
+      "idempotent": true,
+      "queryParams": [],
+      "bodyFields": [
+        "paperId",
+        "reviewerId",
+        "deadline"
+      ],
+      "responses": [
+        {
+          "name": "Assign-Reviewer",
+          "code": 200,
+          "topLevelFields": [
+            "success",
+            "message",
+            "status",
+            "data",
+            "path",
+            "traceId",
+            "timestamp"
+          ],
+          "dataFields": [
+            "id",
+            "paperId",
+            "reviewerId",
+            "revisionNumber",
+            "status",
+            "recommendation",
+            "overallScore",
+            "commentsForAuthor",
+            "commentsForEditor",
+            "deadline",
+            "submittedAt"
+          ]
+        }
+      ]
+    },
+    {
+      "folder": "REVIEW-ENDPOINTS",
+      "name": "Accept-Review",
+      "method": "PATCH",
+      "path": "/review/5/accept",
+      "idempotent": true,
+      "queryParams": [],
+      "bodyFields": [],
+      "responses": [
+        {
+          "name": "Accept-Review",
+          "code": 200,
+          "topLevelFields": [
+            "success",
+            "message",
+            "status",
+            "data",
+            "path",
+            "traceId",
+            "timestamp"
+          ],
+          "dataFields": [
+            "id",
+            "paperId",
+            "reviewerId",
+            "revisionNumber",
+            "status",
+            "recommendation",
+            "overallScore",
+            "commentsForAuthor",
+            "commentsForEditor",
+            "deadline",
+            "submittedAt"
+          ]
+        }
+      ]
+    },
+    {
+      "folder": "REVIEW-ENDPOINTS",
+      "name": "Decline-Review",
+      "method": "PATCH",
+      "path": "/review/3/decline",
+      "idempotent": false,
+      "queryParams": [],
+      "bodyFields": [],
+      "responses": []
+    },
+    {
+      "folder": "REVIEW-ENDPOINTS",
+      "name": "Fetch-All-Paper-to-Review",
+      "method": "GET",
+      "path": "/review/me",
+      "idempotent": false,
+      "queryParams": [],
+      "bodyFields": [],
+      "responses": [
+        {
+          "name": "Get-All-Paper-to-Review",
+          "code": 200,
+          "topLevelFields": [
+            "success",
+            "message",
+            "status",
+            "data",
+            "path",
+            "traceId",
+            "timestamp"
+          ],
+          "dataFields": [
+            "content",
+            "first",
+            "last",
+            "page",
+            "size",
+            "totalElements",
+            "totalPages"
+          ]
+        }
+      ]
+    },
+    {
+      "folder": "REVIEW-ENDPOINTS",
+      "name": "Fetch-Review",
+      "method": "GET",
+      "path": "/review/5",
+      "idempotent": false,
+      "queryParams": [],
+      "bodyFields": [],
+      "responses": [
+        {
+          "name": "Fetch-Review",
+          "code": 200,
+          "topLevelFields": [
+            "success",
+            "message",
+            "status",
+            "data",
+            "path",
+            "traceId",
+            "timestamp"
+          ],
+          "dataFields": [
+            "id",
+            "paperId",
+            "reviewerId",
+            "revisionNumber",
+            "status",
+            "recommendation",
+            "overallScore",
+            "commentsForAuthor",
+            "commentsForEditor",
+            "deadline",
+            "submittedAt"
+          ]
+        }
+      ]
+    },
+    {
+      "folder": "REVIEW-ENDPOINTS",
+      "name": "My-Review-Stats",
+      "method": "GET",
+      "path": "/review/me/statistics",
+      "idempotent": false,
+      "queryParams": [],
+      "bodyFields": [],
+      "responses": [
+        {
+          "name": "My-Review-Stats",
+          "code": 200,
+          "topLevelFields": [
+            "success",
+            "message",
+            "status",
+            "data",
+            "path",
+            "traceId",
+            "timestamp"
+          ],
+          "dataFields": [
+            "pendingReviews",
+            "completedReviews",
+            "overdueReviews"
+          ]
+        }
+      ]
+    },
+    {
+      "folder": "REVIEW-ENDPOINTS",
+      "name": "Sorted-Review",
+      "method": "GET",
+      "path": "/review/papers/4",
+      "idempotent": false,
+      "queryParams": [],
+      "bodyFields": [],
+      "responses": [
+        {
+          "name": "Sorted-Review",
+          "code": 200,
+          "topLevelFields": [
+            "success",
+            "message",
+            "status",
+            "data",
+            "path",
+            "traceId",
+            "timestamp"
+          ],
+          "dataFields": [
+            "content",
+            "first",
+            "last",
+            "page",
+            "size",
+            "totalElements",
+            "totalPages"
+          ]
+        }
+      ]
+    },
+    {
+      "folder": "REVIEW-ENDPOINTS",
+      "name": "Fetch-Dashboard",
+      "method": "GET",
+      "path": "/review/papers/4/dashboard",
+      "idempotent": false,
+      "queryParams": [],
+      "bodyFields": [],
+      "responses": [
+        {
+          "name": "Fetch-Dashboard",
+          "code": 200,
+          "topLevelFields": [
+            "success",
+            "message",
+            "status",
+            "data",
+            "path",
+            "traceId",
+            "timestamp"
+          ],
+          "dataFields": [
+            "paperId",
+            "title",
+            "currentRevision",
+            "currentRound",
+            "status",
+            "activeReviews"
+          ]
+        }
+      ]
+    },
+    {
+      "folder": "REVIEW-ENDPOINTS",
+      "name": "Review-Revision-History",
+      "method": "GET",
+      "path": "/review/papers/4/revision-history",
+      "idempotent": false,
+      "queryParams": [],
+      "bodyFields": [],
+      "responses": [
+        {
+          "name": "Review-Revision-History",
+          "code": 200,
+          "topLevelFields": [
+            "success",
+            "message",
+            "status",
+            "data",
+            "path",
+            "traceId",
+            "timestamp"
+          ],
+          "dataFields": [
+            "revisionNumber",
+            "reviewRound",
+            "editorialDecision",
+            "reviews"
+          ]
+        }
+      ]
+    },
+    {
+      "folder": "REVIEW-ENDPOINTS",
+      "name": "Fetch-Paper-Review",
+      "method": "GET",
+      "path": "/review/papers/4/revision-history",
+      "idempotent": false,
+      "queryParams": [],
+      "bodyFields": [],
+      "responses": [
+        {
+          "name": "Fetch-Paper-Review",
+          "code": 200,
+          "topLevelFields": [
+            "success",
+            "message",
+            "status",
+            "data",
+            "path",
+            "traceId",
+            "timestamp"
+          ],
+          "dataFields": [
+            "revisionNumber",
+            "reviewRound",
+            "editorialDecision",
+            "reviews"
+          ]
+        }
+      ]
+    },
+    {
+      "folder": "REVIEW-ENDPOINTS",
+      "name": "Submit-Review",
+      "method": "POST",
+      "path": "/review/5/submit",
+      "idempotent": true,
+      "queryParams": [],
+      "bodyFields": [
+        "recommendation",
+        "overallScore",
+        "commentsForAuthor",
+        "commentsForEditor",
+        "attachmentId"
+      ],
+      "responses": [
+        {
+          "name": "Submit-Review",
+          "code": 200,
+          "topLevelFields": [
+            "success",
+            "message",
+            "status",
+            "data",
+            "path",
+            "traceId",
+            "timestamp"
+          ],
+          "dataFields": [
+            "id",
+            "paperId",
+            "reviewerId",
+            "revisionNumber",
+            "status",
+            "recommendation",
+            "overdue",
+            "daysRemaining",
+            "overallScore",
+            "commentsForAuthor",
+            "commentsForEditor",
+            "deadline",
+            "submittedAt",
+            "attachmentUrl",
+            "hasAttachment",
+            "requiresEditorialAttention",
+            "editorialAttentionReason"
+          ]
+        }
+      ]
+    },
+    {
+      "folder": "REVIEW-ENDPOINTS",
+      "name": "Upload-Review-Attachment",
+      "method": "POST",
+      "path": "/review/5/attachments",
+      "idempotent": true,
+      "queryParams": [],
+      "bodyFields": [
+        "file"
+      ],
+      "responses": [
+        {
+          "name": "Upload-Review-Attachment",
+          "code": 201,
+          "topLevelFields": [
+            "success",
+            "message",
+            "status",
+            "data",
+            "path",
+            "traceId",
+            "timestamp"
+          ],
+          "dataFields": [
+            "contentType",
+            "createdAt",
+            "fileSize",
+            "id",
+            "originalFilename",
+            "reviewId"
+          ]
+        }
+      ]
+    },
+    {
+      "folder": "REVIEW-ENDPOINTS",
+      "name": "Fetch-Attachment-Metadata",
+      "method": "GET",
+      "path": "/review/5/attachments/3",
+      "idempotent": false,
+      "queryParams": [],
+      "bodyFields": [],
+      "responses": [
+        {
+          "name": "Fetch-Attachment-Metadata",
+          "code": 200,
+          "topLevelFields": [
+            "success",
+            "message",
+            "status",
+            "data",
+            "path",
+            "traceId",
+            "timestamp"
+          ],
+          "dataFields": [
+            "contentType",
+            "createdAt",
+            "fileSize",
+            "id",
+            "originalFilename",
+            "reviewId"
+          ]
+        }
+      ]
+    },
+    {
+      "folder": "REVIEW-ENDPOINTS",
+      "name": "Download-Review-Attachment",
+      "method": "GET",
+      "path": "/review/3/attachments/5/download",
+      "idempotent": false,
+      "queryParams": [],
+      "bodyFields": [],
+      "responses": [
+        {
+          "name": "Download-Review-Attachment",
+          "code": 200
+        }
+      ]
+    },
+    {
+      "folder": "REVIEW-ENDPOINTS",
+      "name": "Check-Attachment-Exist",
+      "method": "GET",
+      "path": "/review/5/attachments/3/exists",
+      "idempotent": false,
+      "queryParams": [],
+      "bodyFields": [],
+      "responses": [
+        {
+          "name": "Check-Attachment-Exist",
+          "code": 200,
+          "topLevelFields": [
+            "success",
+            "message",
+            "status",
+            "data",
+            "path",
+            "traceId",
+            "timestamp"
+          ]
+        }
+      ]
+    },
+    {
+      "folder": "REVIEW-ENDPOINTS",
+      "name": "Fetch-Attachment-Url",
+      "method": "GET",
+      "path": "/review/5/attachments/3/url",
+      "idempotent": false,
+      "queryParams": [],
+      "bodyFields": [],
+      "responses": [
+        {
+          "name": "Fetch-Attachment-Url",
+          "code": 200,
+          "topLevelFields": [
+            "success",
+            "message",
+            "status",
+            "data",
+            "path",
+            "traceId",
+            "timestamp"
+          ]
+        }
+      ]
+    },
+    {
+      "folder": "REVIEW-ENDPOINTS",
+      "name": "Delete-Review-Attachment",
+      "method": "DELETE",
+      "path": "/review/3/attachments",
+      "idempotent": false,
+      "queryParams": [],
+      "bodyFields": [],
+      "responses": [
+        {
+          "name": "Delete-Review-Attachment",
+          "code": 204
+        }
+      ]
+    },
+    {
+      "folder": "REVIEW-ENDPOINTS",
+      "name": "Delete-Review",
+      "method": "DELETE",
+      "path": "/review/3",
+      "idempotent": true,
+      "queryParams": [],
+      "bodyFields": [],
+      "responses": [
+        {
+          "name": "Delete-Review",
+          "code": 200,
+          "topLevelFields": [
+            "success",
+            "message",
+            "status",
+            "path",
+            "traceId",
+            "timestamp"
+          ]
+        }
+      ]
+    },
+    {
+      "folder": "REVIEW-ENDPOINTS",
+      "name": "Update-Review",
+      "method": "PUT",
+      "path": "/review/5",
+      "idempotent": true,
+      "queryParams": [],
+      "bodyFields": [
+        "recommendation",
+        "overallScore",
+        "commentsForAuthor",
+        "commentsForEditor",
+        "attachmentId"
+      ],
+      "responses": [
+        {
+          "name": "Update-Review",
+          "code": 200,
+          "topLevelFields": [
+            "success",
+            "message",
+            "status",
+            "data",
+            "path",
+            "traceId",
+            "timestamp"
+          ],
+          "dataFields": [
+            "id",
+            "paperId",
+            "reviewerId",
+            "revisionNumber",
+            "status",
+            "recommendation",
+            "overdue",
+            "daysRemaining",
+            "overallScore",
+            "commentsForAuthor",
+            "commentsForEditor",
+            "deadline",
+            "submittedAt",
+            "attachmentUrl",
+            "hasAttachment",
+            "requiresEditorialAttention",
+            "editorialAttentionReason"
+          ]
+        }
+      ]
+    },
+    {
+      "folder": "REVIEW-ENDPOINTS",
+      "name": "Editor-Decision",
+      "method": "POST",
+      "path": "/review/5/editor-decision",
+      "idempotent": true,
+      "queryParams": [],
+      "bodyFields": [
+        "decision",
+        "comment"
+      ],
+      "responses": []
+    },
+    {
+      "folder": "REVIEW-ENDPOINTS",
+      "name": "Fetch-Review-Paper",
+      "method": "GET",
+      "path": "/review/papers/4",
+      "idempotent": false,
+      "queryParams": [],
+      "bodyFields": [],
+      "responses": [
+        {
+          "name": "Fetch-Review-Paper",
+          "code": 200,
+          "topLevelFields": [
+            "success",
+            "message",
+            "status",
+            "data",
+            "path",
+            "traceId",
+            "timestamp"
+          ],
+          "dataFields": [
+            "content",
+            "first",
+            "last",
+            "page",
+            "size",
+            "totalElements",
+            "totalPages"
+          ]
+        }
+      ]
+    },
+    {
+      "folder": "PLAGIARISM-ENDPOINTS",
+      "name": "Plagiarism-research-extract",
+      "method": "GET",
+      "path": "/plagiarism/extract/1",
+      "idempotent": false,
+      "queryParams": [],
+      "bodyFields": [],
+      "responses": [
+        {
+          "name": "Plagiarism-research-test",
+          "code": 200,
+          "topLevelFields": [
+            "success",
+            "message",
+            "status",
+            "data",
+            "path",
+            "traceId",
+            "timestamp"
+          ],
+          "dataFields": [
+            "text",
+            "wordCount",
+            "characterCount"
+          ]
+        }
+      ]
+    },
+    {
+      "folder": "PLAGIARISM-ENDPOINTS",
+      "name": "Plagiarism-Check",
+      "method": "POST",
+      "path": "/plagiarism/check",
+      "idempotent": true,
+      "queryParams": [],
+      "bodyFields": [
+        "paperId"
+      ],
+      "responses": [
+        {
+          "name": "Plagiarism-Check",
+          "code": 200,
+          "topLevelFields": [
+            "success",
+            "message",
+            "status",
+            "data",
+            "path",
+            "traceId",
+            "timestamp"
+          ],
+          "dataFields": [
+            "id",
+            "paperId",
+            "similarityPercentage",
+            "passed",
+            "status",
+            "totalMatches",
+            "createdAt"
+          ]
+        }
+      ]
+    },
+    {
+      "folder": "PLAGIARISM-ENDPOINTS",
+      "name": "Fetch-Check",
+      "method": "GET",
+      "path": "/plagiarism/check/19",
+      "idempotent": false,
+      "queryParams": [],
+      "bodyFields": [],
+      "responses": [
+        {
+          "name": "Fetch-Check",
+          "code": 200,
+          "topLevelFields": [
+            "success",
+            "message",
+            "status",
+            "data",
+            "path",
+            "traceId",
+            "timestamp"
+          ],
+          "dataFields": [
+            "id",
+            "paperId",
+            "similarityPercentage",
+            "passed",
+            "status",
+            "totalMatches",
+            "createdAt"
+          ]
+        }
+      ]
+    },
+    {
+      "folder": "PLAGIARISM-ENDPOINTS",
+      "name": "Fetch-Checks-By-Paper",
+      "method": "GET",
+      "path": "/plagiarism/check/paper/1",
+      "idempotent": false,
+      "queryParams": [],
+      "bodyFields": [],
+      "responses": [
+        {
+          "name": "Fetch-Checks-By-Paper",
+          "code": 200,
+          "topLevelFields": [
+            "success",
+            "message",
+            "status",
+            "data",
+            "path",
+            "traceId",
+            "timestamp"
+          ],
+          "dataFields": [
+            "content",
+            "first",
+            "last",
+            "page",
+            "size",
+            "totalElements",
+            "totalPages"
+          ]
+        }
+      ]
+    },
+    {
+      "folder": "PLAGIARISM-ENDPOINTS",
+      "name": "Fetch-Latest-Check",
+      "method": "GET",
+      "path": "/plagiarism/check/paper/4/latest",
+      "idempotent": false,
+      "queryParams": [],
+      "bodyFields": [],
+      "responses": [
+        {
+          "name": "Fetch-Latest-Check",
+          "code": 200,
+          "topLevelFields": [
+            "success",
+            "message",
+            "status",
+            "data",
+            "path",
+            "traceId",
+            "timestamp"
+          ],
+          "dataFields": [
+            "id",
+            "paperId",
+            "similarityPercentage",
+            "passed",
+            "status",
+            "totalMatches",
+            "createdAt"
+          ]
+        }
+      ]
+    },
+    {
+      "folder": "PLAGIARISM-ENDPOINTS",
+      "name": "Rerun-Check",
+      "method": "POST",
+      "path": "/plagiarism/check/19/rerun",
+      "idempotent": true,
+      "queryParams": [],
+      "bodyFields": [],
+      "responses": [
+        {
+          "name": "Rerun-Check",
+          "code": 200,
+          "topLevelFields": [
+            "success",
+            "message",
+            "status",
+            "data",
+            "path",
+            "traceId",
+            "timestamp"
+          ],
+          "dataFields": [
+            "id",
+            "paperId",
+            "similarityPercentage",
+            "passed",
+            "status",
+            "totalMatches",
+            "createdAt"
+          ]
+        }
+      ]
+    },
+    {
+      "folder": "PLAGIARISM-ENDPOINTS",
+      "name": "Fetch-My-Checks",
+      "method": "GET",
+      "path": "/plagiarism/check/my",
+      "idempotent": false,
+      "queryParams": [],
+      "bodyFields": [],
+      "responses": [
+        {
+          "name": "Fetch-My-Checks",
+          "code": 200,
+          "topLevelFields": [
+            "success",
+            "message",
+            "status",
+            "data",
+            "path",
+            "traceId",
+            "timestamp"
+          ],
+          "dataFields": [
+            "content",
+            "first",
+            "last",
+            "page",
+            "size",
+            "totalElements",
+            "totalPages"
+          ]
+        }
+      ]
+    },
+    {
+      "folder": "PLAGIARISM-ENDPOINTS",
+      "name": "Fetch-All-Checks(ADMIN)",
+      "method": "GET",
+      "path": "/plagiarism/check",
+      "idempotent": false,
+      "queryParams": [],
+      "bodyFields": [],
+      "responses": [
+        {
+          "name": "Fetch-All-Checks(ADMIN)",
+          "code": 200,
+          "topLevelFields": [
+            "success",
+            "message",
+            "status",
+            "data",
+            "path",
+            "traceId",
+            "timestamp"
+          ],
+          "dataFields": [
+            "content",
+            "first",
+            "last",
+            "page",
+            "size",
+            "totalElements",
+            "totalPages"
+          ]
+        }
+      ]
+    },
+    {
+      "folder": "PLAGIARISM-ENDPOINTS",
+      "name": "Delete-Check(ADMIN)",
+      "method": "DELETE",
+      "path": "/plagiarism/check/22",
+      "idempotent": true,
+      "queryParams": [],
+      "bodyFields": [],
+      "responses": [
+        {
+          "name": "Delete-Check(ADMIN)",
+          "code": 200,
+          "topLevelFields": [
+            "success",
+            "message",
+            "status",
+            "path",
+            "traceId",
+            "timestamp"
+          ]
+        }
+      ]
+    },
+    {
+      "folder": "PLAGIARISM-ENDPOINTS",
+      "name": "Fetch-Checks-Stats(ADMIN)",
+      "method": "GET",
+      "path": "/plagiarism/check/statistics",
+      "idempotent": false,
+      "queryParams": [],
+      "bodyFields": [],
+      "responses": [
+        {
+          "name": "Fetch-Checks-Stats(ADMIN)",
+          "code": 200,
+          "topLevelFields": [
+            "success",
+            "message",
+            "status",
+            "data",
+            "path",
+            "traceId",
+            "timestamp"
+          ],
+          "dataFields": [
+            "totalChecks",
+            "completedChecks",
+            "failedChecks",
+            "passedChecks",
+            "flaggedChecks",
+            "averageSimilarity"
+          ]
+        }
+      ]
+    },
+    {
+      "folder": "PLAGIARISM-ENDPOINTS",
+      "name": "Fetch-Check-Status",
+      "method": "GET",
+      "path": "/plagiarism/check/19/status",
+      "idempotent": false,
+      "queryParams": [],
+      "bodyFields": [],
+      "responses": [
+        {
+          "name": "Fetch-Check-Status",
+          "code": 200,
+          "topLevelFields": [
+            "success",
+            "message",
+            "status",
+            "data",
+            "path",
+            "traceId",
+            "timestamp"
+          ],
+          "dataFields": [
+            "checkId",
+            "paperId",
+            "status",
+            "similarityPercentage",
+            "result",
+            "startedAt",
+            "completedAt"
+          ]
+        }
+      ]
+    },
+    {
+      "folder": "PLAGIARISM-ENDPOINTS",
+      "name": "Fetch-Status-By-Paper",
+      "method": "GET",
+      "path": "/plagiarism/check/paper/4/status",
+      "idempotent": false,
+      "queryParams": [],
+      "bodyFields": [],
+      "responses": [
+        {
+          "name": "Fetch-Status-By-Paper",
+          "code": 200,
+          "topLevelFields": [
+            "success",
+            "message",
+            "status",
+            "data",
+            "path",
+            "traceId",
+            "timestamp"
+          ],
+          "dataFields": [
+            "checkId",
+            "paperId",
+            "status",
+            "similarityPercentage",
+            "result",
+            "startedAt",
+            "completedAt"
+          ]
+        }
+      ]
+    },
+    {
+      "folder": "PLAGIARISM-ENDPOINTS",
+      "name": "Fetch-Report",
+      "method": "GET",
+      "path": "/plagiarism/19/report",
+      "idempotent": false,
+      "queryParams": [],
+      "bodyFields": [],
+      "responses": [
+        {
+          "name": "Fetch-Report",
+          "code": 200,
+          "topLevelFields": [
+            "success",
+            "message",
+            "status",
+            "data",
+            "path",
+            "traceId",
+            "timestamp"
+          ],
+          "dataFields": [
+            "checkId",
+            "paperId",
+            "similarityPercentage",
+            "thresholdPercentage",
+            "result",
+            "summary",
+            "startedAt",
+            "completedAt",
+            "report"
+          ]
+        }
+      ]
+    },
+    {
+      "folder": "PLAGIARISM-ENDPOINTS",
+      "name": "Download-Report",
+      "method": "GET",
+      "path": "/plagiarism/19/report/download",
+      "idempotent": false,
+      "queryParams": [],
+      "bodyFields": [],
+      "responses": [
+        {
+          "name": "Download-Report",
+          "code": 200
+        }
+      ]
+    },
+    {
+      "folder": "PLAGIARISM-ENDPOINTS",
+      "name": "Fetch-Matches",
+      "method": "GET",
+      "path": "/plagiarism/match/4/matches",
+      "idempotent": false,
+      "queryParams": [],
+      "bodyFields": [],
+      "responses": [
+        {
+          "name": "Fetch-Matches",
+          "code": 200,
+          "topLevelFields": [
+            "success",
+            "message",
+            "status",
+            "data",
+            "path",
+            "traceId",
+            "timestamp"
+          ],
+          "dataFields": [
+            "content",
+            "first",
+            "last",
+            "page",
+            "size",
+            "totalElements",
+            "totalPages"
+          ]
+        }
+      ]
+    },
+    {
+      "folder": "PLAGIARISM-ENDPOINTS",
+      "name": "Fetch-Match",
+      "method": "GET",
+      "path": "/plagiarism/match/4",
+      "idempotent": false,
+      "queryParams": [],
+      "bodyFields": [],
+      "responses": []
+    },
+    {
+      "folder": "PLAGIARISM-ENDPOINTS",
+      "name": "Extract-Text/MetaData",
+      "method": "GET",
+      "path": "/plagiarism/extract/4",
+      "idempotent": false,
+      "queryParams": [],
+      "bodyFields": [],
+      "responses": [
+        {
+          "name": "Extract-Text/MetaData",
+          "code": 200,
+          "topLevelFields": [
+            "success",
+            "message",
+            "status",
+            "data",
+            "path",
+            "traceId",
+            "timestamp"
+          ],
+          "dataFields": [
+            "text",
+            "wordCount",
+            "characterCount"
+          ]
+        }
+      ]
+    },
+    {
+      "folder": "NOTIFICATION-ENDPOINTS",
+      "name": "Fetch-My-Notifications",
+      "method": "GET",
+      "path": "/notification/my",
+      "idempotent": false,
+      "queryParams": [],
+      "bodyFields": [],
+      "responses": [
+        {
+          "name": "Fetch-My-Notifications",
+          "code": 200,
+          "topLevelFields": [
+            "success",
+            "message",
+            "status",
+            "data",
+            "path",
+            "traceId",
+            "timestamp"
+          ],
+          "dataFields": [
+            "content",
+            "first",
+            "last",
+            "page",
+            "size",
+            "totalElements",
+            "totalPages"
+          ]
+        }
+      ]
+    },
+    {
+      "folder": "NOTIFICATION-ENDPOINTS",
+      "name": "Fetch-Unread-Notifications",
+      "method": "GET",
+      "path": "/notification/unread",
+      "idempotent": false,
+      "queryParams": [],
+      "bodyFields": [],
+      "responses": [
+        {
+          "name": "Fetch-Unread-Notifications",
+          "code": 200,
+          "topLevelFields": [
+            "success",
+            "message",
+            "status",
+            "data",
+            "path",
+            "traceId",
+            "timestamp"
+          ],
+          "dataFields": [
+            "content",
+            "first",
+            "last",
+            "page",
+            "size",
+            "totalElements",
+            "totalPages"
+          ]
+        }
+      ]
+    },
+    {
+      "folder": "NOTIFICATION-ENDPOINTS",
+      "name": "Fetch-Notification",
+      "method": "GET",
+      "path": "/notification/21",
+      "idempotent": false,
+      "queryParams": [],
+      "bodyFields": [],
+      "responses": [
+        {
+          "name": "Fetch-Notification",
+          "code": 200,
+          "topLevelFields": [
+            "success",
+            "message",
+            "status",
+            "data",
+            "path",
+            "traceId",
+            "timestamp"
+          ],
+          "dataFields": [
+            "id",
+            "title",
+            "message",
+            "type",
+            "status",
+            "read",
+            "createdAt",
+            "sentAt"
+          ]
+        }
+      ]
+    },
+    {
+      "folder": "NOTIFICATION-ENDPOINTS",
+      "name": "Mark-Notification-As-Read",
+      "method": "PATCH",
+      "path": "/notification/22/read",
+      "idempotent": true,
+      "queryParams": [],
+      "bodyFields": [],
+      "responses": [
+        {
+          "name": "Mark-Notification-As-Read",
+          "code": 200,
+          "topLevelFields": [
+            "success",
+            "message",
+            "status",
+            "path",
+            "traceId",
+            "timestamp"
+          ]
+        }
+      ]
+    },
+    {
+      "folder": "NOTIFICATION-ENDPOINTS",
+      "name": "Read-All-Notifications",
+      "method": "PATCH",
+      "path": "/notification/read-all",
+      "idempotent": true,
+      "queryParams": [],
+      "bodyFields": [],
+      "responses": [
+        {
+          "name": "Read-All-Notifications",
+          "code": 200,
+          "topLevelFields": [
+            "success",
+            "message",
+            "status",
+            "path",
+            "traceId",
+            "timestamp"
+          ]
+        }
+      ]
+    },
+    {
+      "folder": "NOTIFICATION-ENDPOINTS",
+      "name": "Unread-Notification-Count",
+      "method": "GET",
+      "path": "/notification/unread-count",
+      "idempotent": false,
+      "queryParams": [],
+      "bodyFields": [],
+      "responses": [
+        {
+          "name": "Unread-Notification-Count",
+          "code": 200,
+          "topLevelFields": [
+            "success",
+            "message",
+            "status",
+            "data",
+            "path",
+            "traceId",
+            "timestamp"
+          ]
+        }
+      ]
+    },
+    {
+      "folder": "NOTIFICATION-ENDPOINTS",
+      "name": "Delete-Notification",
+      "method": "DELETE",
+      "path": "/notification/21",
+      "idempotent": true,
+      "queryParams": [],
+      "bodyFields": [],
+      "responses": [
+        {
+          "name": "Delete-Notification",
+          "code": 200,
+          "topLevelFields": [
+            "success",
+            "message",
+            "status",
+            "path",
+            "traceId",
+            "timestamp"
+          ]
+        }
+      ]
+    },
+    {
+      "folder": "COLLABORATION-ENDPOINTS",
+      "name": "Collaboration-Request",
+      "method": "POST",
+      "path": "/collaboration/request",
+      "idempotent": true,
+      "queryParams": [],
+      "bodyFields": [
+        "receiverId",
+        "message"
+      ],
+      "responses": [
+        {
+          "name": "Collaboration-Request",
+          "code": 200,
+          "topLevelFields": [
+            "success",
+            "message",
+            "status",
+            "data",
+            "path",
+            "traceId",
+            "timestamp"
+          ],
+          "dataFields": [
+            "id",
+            "senderId",
+            "receiverId",
+            "message",
+            "status",
+            "createdAt"
+          ]
+        }
+      ]
+    },
+    {
+      "folder": "COLLABORATION-ENDPOINTS",
+      "name": "Collaboration-Accepted",
+      "method": "PUT",
+      "path": "/collaboration/9/accept",
+      "idempotent": true,
+      "queryParams": [],
+      "bodyFields": [],
+      "responses": [
+        {
+          "name": "Collaboration-Accepted",
+          "code": 200,
+          "topLevelFields": [
+            "success",
+            "message",
+            "status",
+            "data",
+            "path",
+            "traceId",
+            "timestamp"
+          ],
+          "dataFields": [
+            "id",
+            "senderId",
+            "receiverId",
+            "message",
+            "status",
+            "createdAt"
+          ]
+        }
+      ]
+    },
+    {
+      "folder": "COLLABORATION-ENDPOINTS",
+      "name": "Collaboration-Rejected",
+      "method": "PUT",
+      "path": "/collaboration/6/reject",
+      "idempotent": true,
+      "queryParams": [],
+      "bodyFields": [],
+      "responses": [
+        {
+          "name": "Collaboration-Rejected",
+          "code": 200,
+          "topLevelFields": [
+            "success",
+            "message",
+            "status",
+            "data",
+            "path",
+            "traceId",
+            "timestamp"
+          ],
+          "dataFields": [
+            "id",
+            "senderId",
+            "receiverId",
+            "message",
+            "status",
+            "createdAt"
+          ]
+        }
+      ]
+    },
+    {
+      "folder": "COLLABORATION-ENDPOINTS",
+      "name": "Fetch-Sent-Request",
+      "method": "GET",
+      "path": "/collaboration/sent",
+      "idempotent": false,
+      "queryParams": [],
+      "bodyFields": [],
+      "responses": [
+        {
+          "name": "Fetch-Sent-Request",
+          "code": 200,
+          "topLevelFields": [
+            "success",
+            "message",
+            "status",
+            "data",
+            "path",
+            "traceId",
+            "timestamp"
+          ],
+          "dataFields": [
+            "content",
+            "first",
+            "last",
+            "page",
+            "size",
+            "totalElements",
+            "totalPages"
+          ]
+        }
+      ]
+    },
+    {
+      "folder": "COLLABORATION-ENDPOINTS",
+      "name": "Fetch-Received-Request",
+      "method": "GET",
+      "path": "/collaboration/received",
+      "idempotent": false,
+      "queryParams": [],
+      "bodyFields": [],
+      "responses": [
+        {
+          "name": "Fetch-Received-Request",
+          "code": 200,
+          "topLevelFields": [
+            "success",
+            "message",
+            "status",
+            "data",
+            "path",
+            "traceId",
+            "timestamp"
+          ],
+          "dataFields": [
+            "content",
+            "first",
+            "last",
+            "page",
+            "size",
+            "totalElements",
+            "totalPages"
+          ]
+        }
+      ]
+    },
+    {
+      "folder": "COLLABORATION-ENDPOINTS",
+      "name": "Fetch-Connections",
+      "method": "GET",
+      "path": "/collaboration/connections",
+      "idempotent": false,
+      "queryParams": [],
+      "bodyFields": [],
+      "responses": [
+        {
+          "name": "Fetch-Connections",
+          "code": 200,
+          "topLevelFields": [
+            "success",
+            "message",
+            "status",
+            "data",
+            "path",
+            "traceId",
+            "timestamp"
+          ],
+          "dataFields": [
+            "content",
+            "first",
+            "last",
+            "page",
+            "size",
+            "totalElements",
+            "totalPages"
+          ]
+        }
+      ]
+    },
+    {
+      "folder": "COLLABORATION-ENDPOINTS",
+      "name": "Fetch-Researcher",
+      "method": "GET",
+      "path": "/collaboration/researchers/3",
+      "idempotent": false,
+      "queryParams": [],
+      "bodyFields": [],
+      "responses": [
+        {
+          "name": "Fetch-Researcher",
+          "code": 200,
+          "topLevelFields": [
+            "success",
+            "message",
+            "status",
+            "data",
+            "path",
+            "traceId",
+            "timestamp"
+          ],
+          "dataFields": [
+            "user",
+            "papers",
+            "connected",
+            "pendingRequest"
+          ]
+        }
+      ]
+    },
+    {
+      "folder": "COLLABORATION-ENDPOINTS",
+      "name": "Search-Researcher",
+      "method": "GET",
+      "path": "/collaboration/researchers/search",
+      "idempotent": false,
+      "queryParams": [],
+      "bodyFields": [],
+      "responses": [
+        {
+          "name": "Search-Researcher",
+          "code": 200,
+          "topLevelFields": [
+            "success",
+            "message",
+            "status",
+            "data",
+            "path",
+            "traceId",
+            "timestamp"
+          ],
+          "dataFields": [
+            "content",
+            "first",
+            "last",
+            "page",
+            "size",
+            "totalElements",
+            "totalPages"
+          ]
+        }
+      ]
+    },
+    {
+      "folder": "COLLABORATION-ENDPOINTS",
+      "name": "Fetch-Messages",
+      "method": "GET",
+      "path": "/collaboration/7/messages?page=1&size=20",
+      "idempotent": false
+    },
+    {
+      "folder": "COLLABORATION-ENDPOINTS",
+      "name": "Cancel-Collaboration-Request",
+      "method": "DELETE",
+      "path": "/collaboration/8",
+      "idempotent": true,
+      "queryParams": [],
+      "bodyFields": [],
+      "responses": [
+        {
+          "name": "Cancel-Collaboration-Request",
+          "code": 200,
+          "topLevelFields": [
+            "success",
+            "message",
+            "status",
+            "path",
+            "traceId",
+            "timestamp"
+          ]
+        }
+      ]
+    },
+    {
+      "folder": "CONVERSATION-ENDPOINTS",
+      "name": "Create-Conversation",
+      "method": "POST",
+      "path": "/conversations",
+      "idempotent": false,
+      "queryParams": [],
+      "bodyFields": [
+        "participantId"
+      ],
+      "responses": [
+        {
+          "name": "Create-Conversation",
+          "code": 201,
+          "topLevelFields": [
+            "id",
+            "participantOneId",
+            "participantTwoId",
+            "createdAt",
+            "updatedAt"
+          ]
+        }
+      ]
+    },
+    {
+      "folder": "CONVERSATION-ENDPOINTS",
+      "name": "Fetch-My-Conversations",
+      "method": "GET",
+      "path": "/conversations",
+      "idempotent": false,
+      "queryParams": [],
+      "bodyFields": [],
+      "responses": [
+        {
+          "name": "Fetch-My-Conversations",
+          "code": 200
+        }
+      ]
+    },
+    {
+      "folder": "CONVERSATION-ENDPOINTS",
+      "name": "Fetch-Conversation-By-ID",
+      "method": "GET",
+      "path": "/conversations/2",
+      "idempotent": false,
+      "queryParams": [],
+      "bodyFields": [],
+      "responses": [
+        {
+          "name": "Fetch-Conversation-By-ID",
+          "code": 200,
+          "topLevelFields": [
+            "success",
+            "message",
+            "status",
+            "data",
+            "path",
+            "traceId",
+            "timestamp"
+          ],
+          "dataFields": [
+            "id",
+            "participantOneId",
+            "participantTwoId",
+            "createdAt",
+            "updatedAt",
+            "unreadCount"
+          ]
+        }
+      ]
+    },
+    {
+      "folder": "CONVERSATION-ENDPOINTS",
+      "name": "Fetch-Conversation-Unread-Count",
+      "method": "GET",
+      "path": "/conversations/unread-count",
+      "idempotent": false,
+      "queryParams": [],
+      "bodyFields": [],
+      "responses": [
+        {
+          "name": "Fetch-Conversation-Unread-Count",
+          "code": 200,
+          "topLevelFields": [
+            "success",
+            "message",
+            "status",
+            "data",
+            "path",
+            "traceId",
+            "timestamp"
+          ]
+        }
+      ]
+    },
+    {
+      "folder": "CONVERSATION-ENDPOINTS",
+      "name": "Fetch-Conversation-Messages",
+      "method": "GET",
+      "path": "/conversations/2/messages",
+      "idempotent": false,
+      "queryParams": [],
+      "bodyFields": [],
+      "responses": [
+        {
+          "name": "Fetch-Conversation-Messages",
+          "code": 200,
+          "topLevelFields": [
+            "success",
+            "message",
+            "status",
+            "data",
+            "path",
+            "traceId",
+            "timestamp"
+          ],
+          "dataFields": [
+            "content",
+            "first",
+            "last",
+            "page",
+            "size",
+            "totalElements",
+            "totalPages"
+          ]
+        }
+      ]
+    },
+    {
+      "folder": "CONVERSATION-ENDPOINTS",
+      "name": "Fetch-Conversation(By ID)-Unread-Count",
+      "method": "GET",
+      "path": "/conversations/2/unread-count",
+      "idempotent": false,
+      "queryParams": [],
+      "bodyFields": [],
+      "responses": [
+        {
+          "name": "Fetch-Conversation(By ID)-Unread-Count",
+          "code": 200,
+          "topLevelFields": [
+            "success",
+            "message",
+            "status",
+            "data",
+            "path",
+            "traceId",
+            "timestamp"
+          ]
+        }
+      ]
+    },
+    {
+      "folder": "CONVERSATION-ENDPOINTS",
+      "name": "Mark-Conversation-Read",
+      "method": "PATCH",
+      "path": "/conversations/2/read",
+      "idempotent": false,
+      "queryParams": [],
+      "bodyFields": [],
+      "responses": [
+        {
+          "name": "Mark-Conversation-Read",
+          "code": 200,
+          "topLevelFields": [
+            "success",
+            "message",
+            "status",
+            "data",
+            "path",
+            "traceId",
+            "timestamp"
+          ],
+          "dataFields": [
+            "conversationId",
+            "readerId",
+            "readAt",
+            "messagesRead",
+            "messageIds"
+          ]
+        }
+      ]
+    },
+    {
+      "folder": "CONVERSATION-ENDPOINTS",
+      "name": "Fetch-Online-Presence",
+      "method": "GET",
+      "path": "/conversations/2/presence",
+      "idempotent": false,
+      "queryParams": [],
+      "bodyFields": [],
+      "responses": [
+        {
+          "name": "Fetch-Online-Presence",
+          "code": 200,
+          "topLevelFields": [
+            "success",
+            "message",
+            "status",
+            "data",
+            "path",
+            "traceId",
+            "timestamp"
+          ],
+          "dataFields": [
+            "conversationId",
+            "participants"
+          ]
+        }
+      ]
+    }
+  ]
+}
