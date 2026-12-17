@@ -165,12 +165,32 @@ export default function ResearchDetailPage() {
   if (q.isLoading) return <Loading />;
   if (q.isError || !q.data)
     return (
-      <div className="p-12 text-center text-sm text-slate-500">
-        Unable to load this paper.{" "}
-        <Link href="/app/research" className="text-indigo-600">
-          Return to library
-        </Link>
-      </div>
+      <main className="grid min-h-[60vh] place-items-center px-5 py-12">
+        <div className="w-full max-w-lg rounded-3xl border border-slate-200/80 bg-white/80 p-8 text-center shadow-xl shadow-slate-900/5 backdrop-blur-xl">
+          <span className="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-indigo-50 text-indigo-600">
+            <FileSearch size={25} />
+          </span>
+          <p className="mt-5 text-[10px] font-bold uppercase tracking-[.2em] text-indigo-600">
+            Paper unavailable
+          </p>
+          <h1 className="mt-2 text-xl font-bold text-slate-900">We couldn’t load this paper</h1>
+          <p className="mt-2 text-sm leading-6 text-slate-500">
+            The paper may have moved, or the service may be temporarily unavailable. Try again or
+            return to the research library.
+          </p>
+          <div className="mt-6 flex flex-wrap justify-center gap-3">
+            <Button variant="outline" onClick={() => q.refetch()} disabled={q.isFetching}>
+              {q.isFetching ? "Trying again…" : "Try again"}
+            </Button>
+            <Link
+              href="/app/research"
+              className="btn-primary inline-flex items-center rounded-xl px-4 py-2 text-sm font-semibold"
+            >
+              Return to library
+            </Link>
+          </div>
+        </div>
+      </main>
     );
   const p = q.data;
   async function download() {

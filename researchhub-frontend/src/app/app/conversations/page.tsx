@@ -5,7 +5,7 @@ import { Suspense } from "react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useSearchParams } from "next/navigation";
-import { Check, CheckCheck, MessageCircle, Plus, Search, Send, UserRound } from "lucide-react";
+import { ArrowDown, Check, CheckCheck, MessageCircle, Plus, Search, Send, UserRound } from "lucide-react";
 import { PageHeader } from "@/components/shared/PageHeader";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -33,6 +33,9 @@ function ConversationsContent() {
   const [liveMessages, setLiveMessages] = useState<ChatMessage[]>([]);
   const [presence, setPresence] = useState<Record<number, boolean>>({});
   const bottom = useRef<HTMLDivElement>(null);
+  const messageScroller = useRef<HTMLDivElement>(null);
+  const shouldStickToBottom = useRef(true);
+  const [showScrollToBottom, setShowScrollToBottom] = useState(false);
   const qc = useQueryClient();
 
   const currentUserQuery = useQuery({
@@ -140,16 +143,51 @@ function ConversationsContent() {
   }, [baseMessages, liveMessages]);
 
   useEffect(() => {
-    bottom.current?.scrollIntoView({ behavior: "smooth" });
-  }, [messages.length, selected]);
+    shouldStickToBottom.current = true;
+    setShowScrollToBottom(false);
+  }, [selected]);
 
   useEffect(() => {
+    if (shouldStickToBottom.current) {
+      bottom.current?.scrollIntoView({ behavior: "smooth" });
+    }
+  }, [messages.length, selected]);
+
+  function handleMessageScroll() {
+    const element = messageScroller.current;
+    if (!element) return;
+    const distanceFromBottom = element.scrollHeight - element.scrollTop - element.clientHeight;
+    shouldStickToBottom.current = distanceFromBottom < 120;
+    setShowScrollToBottom(distanceFromBottom >= 120);
+  }
+
+  function scrollToLatest() {
+    shouldStickToBottom.current = true;
+    bottom.current?.scrollIntoView({ behavior: "smooth" });
+    setShowScrollToBottom(false);
+  }
+
+  function clearUnreadLocally(conversationId: number) {
+    qc.setQueryData<Conversation[]>(["conversations"], old =>
+      old?.map(conversation =>
+        conversation.id === conversationId ? { ...conversation, unreadCount: 0 } : conversation,
+      ),
+    );
+    qc.setQueryData(["conversation-unread-by-id", conversationId], 0);
+  }
+
+  useEffect(() => {
+    if (!selected) return;
+    clearUnreadLocally(selected);
     if (socket.connected) {
       socket.markConversationRead();
-    } else if (selected) {
+    } else {
       conversationApi
         .markRead(selected)
-        .then(() => qc.invalidateQueries({ queryKey: ["conversation-unread-by-id", selected] }))
+        .then(() => {
+          qc.invalidateQueries({ queryKey: ["conversation-unread-by-id", selected] });
+          qc.invalidateQueries({ queryKey: ["conversations"] });
+        })
         .catch(() => {});
     }
   }, [socket.connected, selected]);
@@ -260,6 +298,7 @@ function ConversationsContent() {
                   onClick={() => {
                     setSelected(c.id);
                     setLiveMessages([]);
+                    clearUnreadLocally(c.id);
                   }}
                   className={`flex w-full items-center gap-3 rounded-xl p-3 text-left transition ${
                     selected === c.id
@@ -328,7 +367,11 @@ function ConversationsContent() {
             </span>
           </div>
 
-          <div className="shell-grid flex-1 space-y-4 overflow-y-auto p-5">
+          <div
+            ref={messageScroller}
+            onScroll={handleMessageScroll}
+            className="shell-grid relative flex-1 space-y-4 overflow-y-auto p-5"
+          >
             {!selected ? (
               <div className="grid h-full place-items-center text-center">
                 <div>
@@ -383,6 +426,17 @@ function ConversationsContent() {
             )}
 
             <div ref={bottom} />
+            {showScrollToBottom && selected && (
+              <button
+                type="button"
+                onClick={scrollToLatest}
+                aria-label="Scroll to latest messages"
+                title="Scroll to latest messages"
+                className="sticky bottom-2 left-full z-10 grid h-10 w-10 shrink-0 place-items-center rounded-full border border-slate-200 bg-white text-indigo-700 shadow-lg transition hover:bg-indigo-50"
+              >
+                <ArrowDown size={18} />
+              </button>
+            )}
           </div>
 
           <form onSubmit={send} className="border-t border-slate-100 bg-white p-4">
