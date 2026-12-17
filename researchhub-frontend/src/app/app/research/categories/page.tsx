@@ -2,7 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { Tag, Trash2, Save, Search, X, Hash, BookOpen } from "lucide-react";
+import Link from "next/link";
+import { ArrowLeft, Tag, Trash2, Save, Search, X, Hash, BookOpen } from "lucide-react";
 import { PageHeader } from "@/components/shared/PageHeader";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";

@@ -18,7 +18,15 @@ export function useConversationSocket(conversationId: number | undefined, handle
   handlersRef.current = handlers;
   useEffect(() => {
     if (!conversationId) return;
-    const wsUrl = process.env.NEXT_PUBLIC_WS_URL || "ws://localhost:8080/conversation/ws";
+    const wsUrl =
+      process.env.NEXT_PUBLIC_WS_URL ||
+      (process.env.NODE_ENV === "development" ? "ws://localhost:8080/conversation/ws" : "");
+    if (!wsUrl) {
+      setConnected(false);
+      setConnecting(false);
+      client.current = null;
+      return;
+    }
     const stomp = new Client({
       brokerURL: wsUrl,
       reconnectDelay: 5000,
