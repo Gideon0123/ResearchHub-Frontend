@@ -168,6 +168,34 @@ html.dark .landing-nav {
   background: rgba(23, 25, 31, 0.78);
   border-color: rgba(58, 63, 75, 0.75);
 }
+html.dark .admin-detail-panel,
+html.dark .glass-modal-panel {
+  background: rgba(34, 37, 45, 0.86);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  color: #e8eaf0;
+  -webkit-backdrop-filter: saturate(180%) blur(22px);
+  backdrop-filter: saturate(180%) blur(22px);
+}
+html.dark .admin-detail-backdrop,
+html.dark .glass-modal-backdrop {
+  background: rgba(7, 9, 14, 0.66);
+  -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(5px);
+}
+html.dark button.admin-action {
+  background: rgba(34, 37, 45, 0.58) !important;
+  border-color: rgba(148, 163, 184, 0.24);
+  -webkit-backdrop-filter: saturate(150%) blur(12px);
+  backdrop-filter: saturate(150%) blur(12px);
+}
+html.dark button.admin-action-lock { color: #c4b5fd; }
+html.dark button.admin-action-disable { color: #fda4af; }
+html.dark button.admin-action-enable { color: #6ee7b7; }
+html.dark button.admin-action-suspend { color: #fcd34d; }
+html.dark button.admin-action-lock:hover { background: rgba(99, 102, 241, 0.15) !important; }
+html.dark button.admin-action-disable:hover { background: rgba(244, 63, 94, 0.15) !important; }
+html.dark button.admin-action-enable:hover { background: rgba(16, 185, 129, 0.15) !important; }
+html.dark button.admin-action-suspend:hover { background: rgba(245, 158, 11, 0.15) !important; }
 html.dark .shell-grid {
   background-color: #1b1e25;
   background-image: radial-gradient(#343945 0.7px, transparent 0.7px);
@@ -355,3 +383,40 @@ html.dark .landing-root .bg-indigo-100\/70 {
 html.dark .workspace-loading {
   background: #17191f !important;
 }
+
+.admin-detail-backdrop {
+  background: rgba(15, 23, 42, 0.42);
+  -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(5px);
+}
+.glass-modal-backdrop {
+  background: rgba(15, 23, 42, 0.42);
+  -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(5px);
+}
+.admin-detail-panel,
+.glass-modal-panel {
+  max-height: 90vh;
+  border: 1px solid rgba(255, 255, 255, 0.62);
+  background: rgba(255, 255, 255, 0.86);
+  color: #172033;
+  -webkit-backdrop-filter: saturate(180%) blur(22px);
+  backdrop-filter: saturate(180%) blur(22px);
+}
+html.dark .glass-modal-panel .bg-white\/40 {
+  background-color: rgba(34, 37, 45, 0.48) !important;
+}
+button.admin-action {
+  border-color: rgba(148, 163, 184, 0.35);
+  background: rgba(255, 255, 255, 0.58) !important;
+  -webkit-backdrop-filter: saturate(150%) blur(12px);
+  backdrop-filter: saturate(150%) blur(12px);
+}
+button.admin-action-lock { color: #5548c8; }
+button.admin-action-disable { color: #be3455; }
+button.admin-action-enable { color: #08784e; }
+button.admin-action-suspend { color: #a16207; }
+button.admin-action-lock:hover { background: rgba(99, 102, 241, 0.1) !important; }
+button.admin-action-disable:hover { background: rgba(244, 63, 94, 0.1) !important; }
+button.admin-action-enable:hover { background: rgba(16, 185, 129, 0.1) !important; }
+button.admin-action-suspend:hover { background: rgba(245, 158, 11, 0.12) !important; }

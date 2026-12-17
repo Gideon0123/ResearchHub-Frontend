@@ -1,9 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { ArrowLeft, Tag, Trash2, Save, Search } from "lucide-react";
-import Link from "next/link";
+import { Tag, Trash2, Save, Search, X, Hash, BookOpen } from "lucide-react";
 import { PageHeader } from "@/components/shared/PageHeader";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -19,6 +18,7 @@ export default function CategoriesPage() {
   const [description, setDescription] = useState("");
   const [editing, setEditing] = useState<number | null>(null);
   const [keyword, setKeyword] = useState("");
+  const [selectedCategoryId, setSelectedCategoryId] = useState<number | null>(null);
   const queryClient = useQueryClient();
 
   const categories = useQuery({
@@ -29,6 +29,20 @@ export default function CategoriesPage() {
         : researchApi.categories({ page: 1, size: 100 }),
   });
   const rows = categories.data?.content ?? [];
+  const selectedCategory = useQuery({
+    queryKey: ["research-category", selectedCategoryId],
+    queryFn: () => researchApi.fetchCategoryById(selectedCategoryId!),
+    enabled: selectedCategoryId !== null,
+  });
+
+  useEffect(() => {
+    if (!selectedCategoryId) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setSelectedCategoryId(null);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [selectedCategoryId]);
 
   const save = useMutation({
     mutationFn: () =>
@@ -148,12 +162,13 @@ export default function CategoriesPage() {
                 key: "name",
                 label: "Category",
                 render: (row: any) => (
-                  <Link
-                    href={`/app/research/categories/${row.id}`}
-                    className="font-semibold text-indigo-600 hover:text-indigo-700 hover:underline"
+                  <button
+                    type="button"
+                    onClick={() => setSelectedCategoryId(Number(row.id))}
+                    className="text-left font-semibold text-indigo-600 hover:text-indigo-700 hover:underline"
                   >
                     {row.name}
-                  </Link>
+                  </button>
                 ),
               },
               { key: "description", label: "Description" },
@@ -185,6 +200,81 @@ export default function CategoriesPage() {
           />
         </Card>
       </div>
+
+      {selectedCategoryId !== null && (
+        <div
+          className="glass-modal-backdrop fixed inset-0 z-[70] grid place-items-center p-4"
+          onMouseDown={() => setSelectedCategoryId(null)}
+        >
+          <section
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="category-detail-title"
+            className="glass-modal-panel max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-2xl p-6 shadow-2xl"
+            onMouseDown={event => event.stopPropagation()}
+          >
+            <div className="flex items-start justify-between gap-4">
+              <div>
+                <p className="text-[10px] font-bold uppercase tracking-wider text-indigo-500">
+                  Fetch category by ID · #{selectedCategoryId}
+                </p>
+                <h2 id="category-detail-title" className="mt-2 text-xl font-bold">
+                  {selectedCategory.data?.name ?? "Category details"}
+                </h2>
+              </div>
+              <button
+                type="button"
+                aria-label="Close category details"
+                onClick={() => setSelectedCategoryId(null)}
+                className="rounded-lg p-2 text-slate-500 transition hover:bg-slate-100"
+              >
+                <X size={18} />
+              </button>
+            </div>
+
+            {selectedCategory.isLoading ? (
+              <p className="py-10 text-center text-sm text-slate-400">Loading category…</p>
+            ) : selectedCategory.isError ? (
+              <div className="py-8">
+                <p className="text-sm font-semibold">Unable to load this category.</p>
+                <p className="mt-2 text-xs text-slate-500">
+                  {getErrorMessage(selectedCategory.error)}
+                </p>
+                <Button className="mt-4" onClick={() => selectedCategory.refetch()}>
+                  Try again
+                </Button>
+              </div>
+            ) : selectedCategory.data ? (
+              <div className="mt-6">
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <div className="flex items-start gap-3 rounded-xl border border-slate-200/70 bg-white/40 p-4">
+                    <Hash size={16} className="mt-0.5 text-indigo-500" />
+                    <div>
+                      <p className="text-[10px] text-slate-400">Category ID</p>
+                      <p className="mt-1 text-sm font-semibold">{selectedCategory.data.id}</p>
+                    </div>
+                  </div>
+                  <div className="flex items-start gap-3 rounded-xl border border-slate-200/70 bg-white/40 p-4">
+                    <BookOpen size={16} className="mt-0.5 text-indigo-500" />
+                    <div>
+                      <p className="text-[10px] text-slate-400">Category name</p>
+                      <p className="mt-1 text-sm font-semibold">{selectedCategory.data.name}</p>
+                    </div>
+                  </div>
+                </div>
+                <div className="mt-4 rounded-xl border border-slate-200/70 bg-white/40 p-4">
+                  <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+                    Description
+                  </p>
+                  <p className="mt-2 whitespace-pre-wrap text-sm leading-6 text-slate-600">
+                    {selectedCategory.data.description || "No description has been provided."}
+                  </p>
+                </div>
+              </div>
+            ) : null}
+          </section>
+        </div>
+      )}
     </>
   );
 }

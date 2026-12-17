@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   Search,
@@ -10,6 +10,8 @@ import {
   UserX,
   PauseCircle,
   AlertTriangle,
+  Pencil,
+  Trash2,
 } from "lucide-react";
 import { PageHeader } from "@/components/shared/PageHeader";
 import { Card } from "@/components/ui/card";
@@ -32,7 +34,14 @@ export default function AdminUsersPage() {
   const [selectedUserId, setSelectedUserId] = useState<number | null>(null);
   const [page, setPage] = useState(1);
   const [suspendDays, setSuspendDays] = useState<Record<number, string>>({});
+  const [editingUser, setEditingUser] = useState(false);
+  const [editForm, setEditForm] = useState<Partial<User>>({});
+  const [pendingDelete, setPendingDelete] = useState<{ id: number; name: string } | null>(null);
+  const deleteTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const qc = useQueryClient();
+  useEffect(() => () => {
+    if (deleteTimer.current) clearTimeout(deleteTimer.current);
+  }, []);
   const q = useQuery({
     queryKey: ["admin-users", keyword, page],
     queryFn: () =>
@@ -70,6 +79,52 @@ export default function AdminUsersPage() {
     },
     onError: e => toast.error(getErrorMessage(e)),
   });
+  const saveUser = useMutation({
+    mutationFn: ({ id, body }: { id: number; body: Partial<User> }) =>
+      adminApi.updateUser(id, body),
+    onSuccess: async () => {
+      toast.success("User details updated");
+      setEditingUser(false);
+      await Promise.all([
+        qc.invalidateQueries({ queryKey: ["admin-users"] }),
+        qc.invalidateQueries({ queryKey: ["admin-user-detail", selectedUserId] }),
+      ]);
+    },
+    onError: e => toast.error(getErrorMessage(e)),
+  });
+  const deleteUser = useMutation({
+    mutationFn: (id: number) => adminApi.deleteUser(id),
+    onSuccess: async () => {
+      toast.success("User deleted");
+      await qc.invalidateQueries({ queryKey: ["admin-users"] });
+    },
+    onError: e => toast.error(getErrorMessage(e)),
+  });
+
+  function queueUserDeletion(u: User) {
+    const id = Number(u.userId ?? u.id);
+    const name = [u.firstName, u.lastName].filter(Boolean).join(" ") || u.email;
+    if (deleteTimer.current) clearTimeout(deleteTimer.current);
+    setPendingDelete({ id, name });
+    let toastId: string | number | undefined;
+    toastId = toast(`Deleting ${name} in 3 seconds…`, {
+      duration: 3000,
+      action: {
+        label: "Undo",
+        onClick: () => {
+          if (deleteTimer.current) clearTimeout(deleteTimer.current);
+          deleteTimer.current = null;
+          setPendingDelete(null);
+          if (toastId !== undefined) toast.dismiss(toastId);
+        },
+      },
+    });
+    deleteTimer.current = setTimeout(() => {
+      deleteTimer.current = null;
+      setPendingDelete(null);
+      deleteUser.mutate(id);
+    }, 3000);
+  }
 
   if (currentUser?.role !== "ADMIN")
     return (
@@ -82,6 +137,10 @@ export default function AdminUsersPage() {
       </div>
     );
 
+  const openUserDetails = (id: number) => {
+    setEditingUser(false);
+    setSelectedUserId(id);
+  };
   const pageData = q.data as any;
   const rows: User[] = pageData?.content ?? [];
   const currentId = Number(currentUser?.id ?? currentUser?.userId);
@@ -91,9 +150,14 @@ export default function AdminUsersPage() {
       label: "User",
       render: (u: User) => (
         <div className="min-w-[170px]">
-          <p className="font-semibold text-slate-800">
+          <button
+            type="button"
+            onClick={() => openUserDetails(Number(u.userId ?? u.id))}
+            className="text-left font-semibold text-slate-800 underline decoration-transparent underline-offset-4 transition hover:text-indigo-600 hover:decoration-indigo-400"
+            aria-label={`View details for ${u.firstName ?? "user"} ${u.lastName ?? ""}`}
+          >
             {u.firstName} {u.lastName}
-          </p>
+          </button>
           <p className="mt-1 text-[10px] text-slate-400">{u.email}</p>
           <p className="mt-1 text-[10px] text-slate-400">{u.username ?? ""}</p>
         </div>
@@ -149,13 +213,14 @@ export default function AdminUsersPage() {
         const isDisabled = String(u.status).toUpperCase() === "DISABLED";
         const isSuspended = String(u.status).toUpperCase() === "SUSPENDED";
         return (
-          <div className="flex min-w-[270px] flex-wrap gap-2">
-            <Button size="sm" variant="outline" onClick={() => setSelectedUserId(id)}>
+          <div className="flex min-w-[310px] flex-wrap gap-2">
+            <Button size="sm" variant="outline" onClick={() => openUserDetails(id)}>
               View
             </Button>
             <Button
               size="sm"
-              variant={u.accountNonLocked === false ? "success" : "outline"}
+              variant="outline"
+              className={`admin-action ${u.accountNonLocked === false ? "admin-action-enable" : "admin-action-lock"}`}
               disabled={disabled || isSelf}
               title={isSelf ? "You cannot lock your own account" : undefined}
               onClick={() =>
@@ -174,7 +239,18 @@ export default function AdminUsersPage() {
             </Button>
             <Button
               size="sm"
-              variant={isDisabled ? "success" : "danger"}
+              variant="outline"
+              className="admin-action"
+              disabled={deleteUser.isPending || pendingDelete !== null || isSelf}
+              title={isSelf ? "You cannot delete your own account here" : "Delete this user (undo for 3 seconds)"}
+              onClick={() => queueUserDeletion(u)}
+            >
+              <Trash2 size={13} /> Delete
+            </Button>
+            <Button
+              size="sm"
+              variant="outline"
+              className={`admin-action ${isDisabled ? "admin-action-enable" : "admin-action-disable"}`}
               disabled={disabled || isSelf}
               title={isSelf ? "You cannot disable your own account" : undefined}
               onClick={() => update.mutate({ id, action: isDisabled ? "enable" : "disable" })}
@@ -202,7 +278,8 @@ export default function AdminUsersPage() {
                 />
                 <Button
                   size="sm"
-                  variant="warning"
+                  variant="outline"
+                  className="admin-action admin-action-suspend"
                   disabled={disabled || isSelf || !(Number(suspendDays[id] ?? 1) > 0)}
                   title={
                     isSelf
@@ -285,11 +362,14 @@ export default function AdminUsersPage() {
       </Card>
       {selectedUserId && (
         <div
-          className="fixed inset-0 z-[70] grid place-items-center bg-slate-950/50 p-4"
-          onMouseDown={() => setSelectedUserId(null)}
+          className="admin-detail-backdrop fixed inset-0 z-[70] grid place-items-center p-4"
+          onMouseDown={() => {
+            setSelectedUserId(null);
+            setEditingUser(false);
+          }}
         >
           <div
-            className="w-full max-w-lg rounded-2xl border border-slate-200 bg-white p-6 shadow-2xl"
+            className="admin-detail-panel w-full max-w-lg overflow-y-auto rounded-2xl p-6 shadow-2xl"
             onMouseDown={e => e.stopPropagation()}
           >
             <div className="flex items-center justify-between">
@@ -299,15 +379,94 @@ export default function AdminUsersPage() {
                   Account details returned by the Auth Service.
                 </p>
               </div>
-              <Button size="sm" variant="outline" onClick={() => setSelectedUserId(null)}>
-                Close
-              </Button>
+              <div className="flex gap-2">
+                {!userDetails.isLoading && !userDetails.isError && !editingUser && (
+                  <Button
+                    size="sm"
+                    variant="outline"
+                    onClick={() => {
+                      const details = (userDetails.data as any)?.user ?? userDetails.data ?? {};
+                      setEditForm({
+                        firstName: details.firstName ?? "",
+                        lastName: details.lastName ?? "",
+                        username: details.username ?? "",
+                        email: details.email ?? "",
+                        phoneNo: details.phoneNo ?? "",
+                        department: details.department ?? "",
+                        faculty: details.faculty ?? "",
+                        institution: details.institution ?? "",
+                      });
+                      setEditingUser(true);
+                    }}
+                  >
+                    <Pencil size={13} /> Edit
+                  </Button>
+                )}
+                <Button
+                  size="sm"
+                  variant="outline"
+                  onClick={() => {
+                    setSelectedUserId(null);
+                    setEditingUser(false);
+                  }}
+                >
+                  Close
+                </Button>
+              </div>
             </div>
             {userDetails.isLoading ? (
               <p className="py-8 text-center text-xs text-slate-400">Loading account…</p>
+            ) : userDetails.isError ? (
+              <div className="py-8 text-center">
+                <p className="text-sm font-semibold">Could not load this user’s details.</p>
+                <p className="mt-2 text-xs text-slate-400">
+                  {getErrorMessage(userDetails.error)}
+                </p>
+                <Button
+                  size="sm"
+                  variant="outline"
+                  className="mt-4"
+                  onClick={() => userDetails.refetch()}
+                >
+                  Try again
+                </Button>
+              </div>
+            ) : editingUser ? (
+              <div className="mt-5 grid gap-3 sm:grid-cols-2">
+                {([
+                  ["firstName", "First name"],
+                  ["lastName", "Last name"],
+                  ["username", "Username"],
+                  ["email", "Email"],
+                  ["phoneNo", "Phone number"],
+                  ["department", "Department"],
+                  ["faculty", "Faculty"],
+                  ["institution", "Institution"],
+                ] as const).map(([key, label]) => (
+                  <label key={key} className="text-[10px] font-semibold text-slate-500">
+                    {label}
+                    <Input
+                      className="mt-1"
+                      value={String(editForm[key] ?? "")}
+                      onChange={e => setEditForm(old => ({ ...old, [key]: e.target.value }))}
+                    />
+                  </label>
+                ))}
+                <div className="flex justify-end gap-2 sm:col-span-2">
+                  <Button variant="outline" onClick={() => setEditingUser(false)}>
+                    Cancel
+                  </Button>
+                  <Button
+                    disabled={saveUser.isPending || !String(editForm.email ?? "").trim()}
+                    onClick={() => saveUser.mutate({ id: selectedUserId!, body: editForm })}
+                  >
+                    {saveUser.isPending ? "Saving…" : "Save changes"}
+                  </Button>
+                </div>
+              </div>
             ) : (
               <div className="mt-5 grid gap-4 sm:grid-cols-2">
-                {Object.entries((userDetails.data as any) ?? {})
+                {Object.entries(((userDetails.data as any)?.user ?? userDetails.data) ?? {})
                   .filter(
                     ([key, value]) =>
                       value !== null && value !== undefined && typeof value !== "object",

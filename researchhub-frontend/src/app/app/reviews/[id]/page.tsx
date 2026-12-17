@@ -3,7 +3,7 @@ import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
-import { ArrowLeft, Paperclip, Send, CheckCircle2 } from "lucide-react";
+import { ArrowLeft, Paperclip, Send, CheckCircle2, FileText } from "lucide-react";
 import { PageHeader } from "@/components/shared/PageHeader";
 import { StructuredDetails } from "@/components/shared/StructuredDetails";
 import { Card, CardContent } from "@/components/ui/card";
@@ -12,7 +12,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 import { Badge, statusTone } from "@/components/ui/badge";
 import { Loading } from "@/components/shared/Loading";
-import { reviewApi } from "@/lib/api/endpoints";
+import { adminApi, collaborationApi, researchApi, reviewApi } from "@/lib/api/endpoints";
 import { titleCase, formatDate, getErrorMessage } from "@/lib/utils";
 import { toast } from "sonner";
 import { useAuth } from "@/lib/auth/AuthProvider";
@@ -44,6 +44,22 @@ export default function ReviewDetailPage() {
       });
   }, [q.data]);
   const paperId = Number((q.data as any)?.paperId);
+  const reviewerId = Number((q.data as any)?.reviewerId);
+  const paper = useQuery({
+    queryKey: ["review-paper", paperId],
+    queryFn: () => researchApi.paper(paperId),
+    enabled: paperId > 0,
+  });
+  const reviewer = useQuery({
+    queryKey: ["review-assignee", user?.role, reviewerId],
+    queryFn: async () => {
+      if (user?.role === "ADMIN") return adminApi.user(reviewerId);
+      const result = await collaborationApi.researcher(reviewerId);
+      return result?.user ?? result;
+    },
+    enabled: reviewerId > 0,
+    retry: false,
+  });
   const paperReviews = useQuery({
     queryKey: ["paper-reviews", paperId],
     queryFn: () => reviewApi.fetchPaperReviews(paperId, { page: 1, size: 20 }),
@@ -94,7 +110,11 @@ export default function ReviewDetailPage() {
     onError: e => toast.error(getErrorMessage(e)),
   });
   const submit = useMutation({
-    mutationFn: () => reviewApi.submit(id, form),
+    mutationFn: () =>
+      reviewApi.submit(id, {
+        ...form,
+        ...(uploadedAttachmentId ? { attachmentId: uploadedAttachmentId } : {}),
+      }),
     onSuccess: () => {
       toast.success("Review submitted");
       qc.invalidateQueries({ queryKey: ["review", id] });
@@ -103,7 +123,11 @@ export default function ReviewDetailPage() {
     onError: e => toast.error(getErrorMessage(e)),
   });
   const updateReview = useMutation({
-    mutationFn: () => reviewApi.update(id, form),
+    mutationFn: () =>
+      reviewApi.update(id, {
+        ...form,
+        ...(uploadedAttachmentId ? { attachmentId: uploadedAttachmentId } : {}),
+      }),
     onSuccess: () => {
       toast.success("Review evaluation updated");
       qc.invalidateQueries({ queryKey: ["review", id] });
@@ -127,6 +151,61 @@ export default function ReviewDetailPage() {
     },
     onError: e => toast.error(getErrorMessage(e)),
   });
+  async function openReviewAttachment() {
+    const tab = window.open("about:blank", "_blank");
+    if (!tab) {
+      toast.error("Allow pop-ups to open the review attachment.");
+      return;
+    }
+    try {
+      if (attachmentId > 0) {
+        // The authenticated download route works when a raw storage link needs a bearer token.
+        try {
+          const response = await reviewApi.downloadAttachment(id, attachmentId);
+          const objectUrl = URL.createObjectURL(response.data);
+          tab.location.href = objectUrl;
+          window.setTimeout(() => URL.revokeObjectURL(objectUrl), 5 * 60 * 1000);
+        } catch {
+          const urlResponse: any = await reviewApi.attachmentUrl(id, attachmentId);
+          const rawUrl = typeof urlResponse === "string"
+            ? urlResponse
+            : urlResponse?.url ?? urlResponse?.attachmentUrl ?? urlResponse?.downloadUrl;
+          if (!rawUrl) throw new Error("The API did not return a usable attachment URL.");
+          tab.location.href = new URL(
+            rawUrl,
+            process.env.NEXT_PUBLIC_API_BASE_URL || window.location.origin,
+          ).toString();
+        }
+        return;
+      }
+
+      const rawUrl = r.attachmentUrl;
+      if (!rawUrl) throw new Error("The review does not include an attachment URL.");
+      tab.location.href = new URL(
+        rawUrl,
+        process.env.NEXT_PUBLIC_API_BASE_URL || window.location.origin,
+      ).toString();
+    } catch (error) {
+      tab.close();
+      toast.error(getErrorMessage(error));
+    }
+  }
+
+  async function downloadReviewAttachment() {
+    try {
+      const response = await reviewApi.downloadAttachment(id, attachmentId);
+      const objectUrl = URL.createObjectURL(response.data);
+      const anchor = document.createElement("a");
+      anchor.href = objectUrl;
+      anchor.download = attachmentMeta.data?.originalFilename ?? "review-attachment";
+      document.body.appendChild(anchor);
+      anchor.click();
+      anchor.remove();
+      window.setTimeout(() => URL.revokeObjectURL(objectUrl), 60_000);
+    } catch (error) {
+      toast.error(getErrorMessage(error));
+    }
+  }
   if (q.isLoading) return <Loading />;
   if (!q.data) return <div className="p-10 text-sm text-slate-500">Review not found.</div>;
   const r = q.data as any;
@@ -134,7 +213,7 @@ export default function ReviewDetailPage() {
     <>
       <PageHeader
         eyebrow={`PEER REVIEW · #${id}`}
-        title={`Review for paper #${r.paperId}`}
+        title={paper.data?.title ?? `Review for paper #${r.paperId}`}
         description={`Revision ${r.revisionNumber ?? 1} · Deadline ${formatDate(r.deadline)}`}
         action={
           <Link href="/app/reviews" className="text-xs font-semibold text-slate-500">
@@ -238,11 +317,22 @@ export default function ReviewDetailPage() {
               <dl className="mt-4 space-y-3 text-xs">
                 <div className="flex justify-between">
                   <dt className="text-slate-400">Paper</dt>
-                  <dd className="font-semibold">#{r.paperId}</dd>
+                  <dd className="max-w-[65%] text-right font-semibold">
+                    {paper.data?.title ?? `Paper #${r.paperId}`}
+                  </dd>
                 </div>
                 <div className="flex justify-between">
                   <dt className="text-slate-400">Reviewer</dt>
-                  <dd className="font-semibold">#{r.reviewerId ?? "—"}</dd>
+                  <dd className="max-w-[65%] text-right font-semibold">
+                    {[
+                      (reviewer.data as any)?.firstName,
+                      (reviewer.data as any)?.lastName,
+                    ]
+                      .filter(Boolean)
+                      .join(" ") ||
+                      (reviewer.data as any)?.username ||
+                      `Reviewer #${r.reviewerId ?? "—"}`}
+                  </dd>
                 </div>
                 <div className="flex justify-between">
                   <dt className="text-slate-400">Revision</dt>
@@ -261,77 +351,75 @@ export default function ReviewDetailPage() {
               <p className="mt-2 text-xs leading-5 text-slate-500">
                 Upload a supporting document for this review.
               </p>
-              <Input
-                type="file"
-                className="mt-3 text-xs"
-                onChange={e => setFile(e.target.files?.[0] ?? null)}
-              />
-              <Button
-                size="sm"
-                className="mt-3 w-full"
-                disabled={!file || attachment.isPending}
-                onClick={() => attachment.mutate()}
-              >
-                <Paperclip size={13} />
-                {attachment.isPending ? "Uploading…" : "Upload attachment"}
-              </Button>
-              {attachmentId > 0 && (
+              {user?.role === "REVIEWER" && (
+                <>
+                  <Input
+                    type="file"
+                    className="mt-3 text-xs"
+                    onChange={e => setFile(e.target.files?.[0] ?? null)}
+                  />
+                  <Button
+                    size="sm"
+                    className="mt-3 w-full"
+                    disabled={!file || attachment.isPending}
+                    onClick={() => attachment.mutate()}
+                  >
+                    <Paperclip size={13} />
+                    {attachment.isPending ? "Uploading…" : "Upload attachment"}
+                  </Button>
+                </>
+              )}
+              {(attachmentId > 0 || r.hasAttachment || r.attachmentUrl) && (
                 <div className="mt-3 rounded-xl border border-slate-100 p-3">
                   <p className="text-xs font-semibold">
-                    {attachmentMeta.data?.originalFilename ?? `Attachment #${attachmentId}`}
+                    <FileText size={13} className="mr-1 inline" />
+                    {attachmentMeta.data?.originalFilename ??
+                      (attachmentId > 0 ? `Attachment #${attachmentId}` : "Review attachment")}
                   </p>
                   <p className="mt-1 text-[10px] text-slate-400">
-                    {attachmentExists.data === false
+                    {attachmentId > 0 && attachmentExists.data === false
                       ? "File not found"
-                      : (attachmentMeta.data?.contentType ?? "Attachment")}
+                      : attachmentId > 0 && attachmentExists.data === true
+                        ? "Attachment available"
+                        : r.hasAttachment
+                          ? "Attachment included with this review"
+                          : (attachmentMeta.data?.contentType ?? "Attachment")}
                   </p>
                   <div className="mt-2 flex flex-wrap gap-3">
                     <button
-                      onClick={async () => {
-                        try {
-                          const blob = await reviewApi.downloadAttachment(id, attachmentId);
-                          const url = URL.createObjectURL(blob.data);
-                          const a = document.createElement("a");
-                          a.href = url;
-                          a.download = attachmentMeta.data?.originalFilename ?? "review-attachment";
-                          a.click();
-                          URL.revokeObjectURL(url);
-                        } catch (e) {
-                          toast.error(getErrorMessage(e));
-                        }
-                      }}
+                      disabled={attachmentId <= 0}
+                      onClick={downloadReviewAttachment}
                       className="text-xs font-semibold text-indigo-600"
                     >
                       Download
                     </button>
                     <button
-                      onClick={async () => {
-                        try {
-                          const url = await reviewApi.attachmentUrl(id, attachmentId);
-                          window.open(url, "_blank", "noopener,noreferrer");
-                        } catch (e) {
-                          toast.error(getErrorMessage(e));
-                        }
-                      }}
+                      onClick={openReviewAttachment}
                       className="text-xs font-semibold text-indigo-600"
                     >
-                      Open URL
+                      Open attachment
                     </button>
-                    <button
-                      onClick={() => {
-                        if (window.confirm("Delete this review attachment?"))
-                          deleteAttachment.mutate();
-                      }}
-                      className="text-xs font-semibold text-rose-600"
-                    >
-                      Delete attachment
-                    </button>
+                    {(user?.role === "ADMIN" ||
+                      user?.role === "EDITOR" ||
+                      user?.role === "LECTURER" ||
+                      user?.role === "REVIEWER") && (
+                      <button
+                        disabled={deleteAttachment.isPending}
+                        onClick={() => {
+                          if (window.confirm("Delete this review attachment?"))
+                            deleteAttachment.mutate();
+                        }}
+                        className="text-xs font-semibold text-rose-600"
+                      >
+                        Delete attachment
+                      </button>
+                    )}
                   </div>
                 </div>
               )}
             </CardContent>
           </Card>
-          {user?.role === "ADMIN" && (
+          {(user?.role === "ADMIN" || user?.role === "EDITOR" || user?.role === "LECTURER") && (
             <Card>
               <CardContent className="p-5">
                 <h2 className="text-sm font-bold">Editorial decision</h2>
@@ -366,7 +454,7 @@ export default function ReviewDetailPage() {
               </CardContent>
             </Card>
           )}
-          {user?.role === "ADMIN" && (
+          {(user?.role === "ADMIN" || user?.role === "EDITOR" || user?.role === "LECTURER") && (
             <>
               <Card>
                 <CardContent className="p-5">
@@ -395,17 +483,19 @@ export default function ReviewDetailPage() {
                   )}
                 </CardContent>
               </Card>
-              <Button
-                variant="danger"
-                className="w-full"
-                disabled={deleteReview.isPending}
-                onClick={() => {
-                  if (window.confirm("Delete this review record?")) deleteReview.mutate();
-                }}
-              >
-                Delete review record
-              </Button>
             </>
+          )}
+          {user?.role === "ADMIN" && (
+            <Button
+              variant="danger"
+              className="w-full"
+              disabled={deleteReview.isPending}
+              onClick={() => {
+                if (window.confirm("Delete this review record?")) deleteReview.mutate();
+              }}
+            >
+              Delete review record
+            </Button>
           )}
           <Card>
             <CardContent className="p-5">
