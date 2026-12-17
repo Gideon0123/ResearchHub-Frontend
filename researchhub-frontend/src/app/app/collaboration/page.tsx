@@ -128,14 +128,14 @@ export default function CollaborationPage() {
   const personId = (person: any) =>
     Number(
       person?.id ??
-        person?.userId ??
-        person?.researcherId ??
-        person?.senderId ??
-        person?.receiverId ??
-        person?.senderUserId ??
-        person?.receiverUserId ??
-        person?.sender?.id ??
-        person?.receiver?.id,
+      person?.userId ??
+      person?.researcherId ??
+      person?.senderId ??
+      person?.receiverId ??
+      person?.senderUserId ??
+      person?.receiverUserId ??
+      person?.sender?.id ??
+      person?.receiver?.id,
     );
 
   const personName = (person: any) =>
@@ -150,10 +150,10 @@ export default function CollaborationPage() {
 
     const id = Number(
       nested?.id ??
-        nested?.userId ??
-        requestItem?.[`${direction}Id`] ??
-        requestItem?.[`${direction}UserId`] ??
-        (direction === "sender" ? requestItem?.senderId : requestItem?.receiverId),
+      nested?.userId ??
+      requestItem?.[`${direction}Id`] ??
+      requestItem?.[`${direction}UserId`] ??
+      (direction === "sender" ? requestItem?.senderId : requestItem?.receiverId),
     );
 
     return (
@@ -170,7 +170,7 @@ export default function CollaborationPage() {
   const outgoingResearcherIds = Array.from(
     new Set<number>(
       outgoing
-        .map((item: any) => personId(resolveRequestPerson(item, "receiver")))
+        .map((request: any) => Number(request.receiverId ?? request.receiverUserId))
         .filter((id: number) => Number.isFinite(id) && id > 0),
     ),
   );
@@ -546,10 +546,20 @@ export default function CollaborationPage() {
 
               <div className="mt-3 space-y-3">
                 {outgoing.map((r: any) => {
-                  const receiverId = personId(resolveRequestPerson(r, "receiver"));
-                  const receiverPerson =
-                    outgoingResearchersById.get(receiverId) ??
-                    resolveRequestPerson(r, "receiver");
+                  const receiverId = Number(r.receiverId ?? r.receiverUserId);
+
+                  const receiverProfileQuery = outgoingResearcherProfiles.find(
+                    (query, index) => outgoingResearcherIds[index] === receiverId,
+                  );
+
+                  const profile = receiverProfileQuery?.data as any;
+                  const recipient = profile?.user ?? profile?.data?.user ?? profile?.data ?? profile;
+
+                  const recipientName =
+                    [recipient?.firstName, recipient?.lastName].filter(Boolean).join(" ").trim() ||
+                    recipient?.username ||
+                    recipient?.email ||
+                    `Researcher #${receiverId || "—"}`;
 
                   return (
                     <div
@@ -557,9 +567,9 @@ export default function CollaborationPage() {
                       className="flex items-start justify-between gap-3 border-t border-slate-100 pt-3"
                     >
                       <div>
-                        <p className="text-xs font-semibold">{personName(receiverPerson)}</p>
+                        <p className="text-xs font-semibold">{recipientName}</p>
                         <p className="mt-1 text-[10px] text-slate-400">
-                          Researcher ID: #{personId(receiverPerson) || "—"} · Request #{r.id}
+                          Researcher ID: #{receiverId || "—"} · Request #{r.id}
                         </p>
                         <p className="mt-1 line-clamp-2 text-[10px] text-slate-400">{r.message}</p>
                         <div className="mt-2">

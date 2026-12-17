@@ -51,11 +51,11 @@ export function AuthFrame({
           © {new Date().getFullYear()} ResearchHub · Built for scholarly progress
         </p>
       </section>
-      <section className="relative flex items-center justify-center px-5 py-12">
+      <section className="auth-panel relative flex items-center justify-center px-5 py-12">
         <div className="absolute right-5 top-5">
           <ThemeToggle />
         </div>
-        <div className="w-full max-w-[440px]">
+        <div className="auth-form-card w-full max-w-[440px]">
           <Link href="/" className="mb-10 flex items-center justify-center gap-2 lg:hidden">
             <span className="grid h-9 w-9 place-items-center rounded-xl bg-indigo-600 text-white">
               <BookOpenCheck size={18} />

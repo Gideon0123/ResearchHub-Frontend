@@ -13,35 +13,37 @@ import {
 import { ThemeToggle } from "@/components/shared/ThemeToggle";
 export default function HomePage() {
   return (
-    <main className="landing-root min-h-screen overflow-hidden bg-[#fbfcff] text-slate-900">
-      <header className="mx-auto flex max-w-7xl items-center justify-between px-6 py-6">
-        <Link href="/" className="flex items-center gap-3">
-          <span className="grid h-10 w-10 place-items-center rounded-xl bg-indigo-600 text-white">
-            <BookOpenCheck size={21} />
-          </span>
-          <span className="text-lg font-bold tracking-tight">
-            Research<span className="text-indigo-600">Hub</span>
-          </span>
-        </Link>
-        <nav className="hidden items-center gap-8 text-sm font-medium text-slate-600 md:flex">
-          <a href="#workspace">Workspace</a>
-          <a href="#workflow">How it works</a>
-          <a href="#features">Capabilities</a>
-        </nav>
-        <div className="flex items-center gap-3">
-          <ThemeToggle />
-          <Link
-            href="/login"
-            className="rounded-xl px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-100"
-          >
-            Sign in
+    <main className="landing-root min-h-screen overflow-x-clip bg-[#fbfcff] text-slate-900">
+      <header className="landing-nav sticky top-0 z-50 w-full border-b">
+        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
+          <Link href="/" className="flex items-center gap-3">
+            <span className="grid h-10 w-10 place-items-center rounded-xl bg-indigo-600 text-white">
+              <BookOpenCheck size={21} />
+            </span>
+            <span className="text-lg font-bold tracking-tight">
+              Research<span className="text-indigo-600">Hub</span>
+            </span>
           </Link>
-          <Link
-            href="/register"
-            className="btn-primary flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold"
-          >
-            Get started <ArrowRight size={16} />
-          </Link>
+          <nav className="hidden items-center gap-8 text-sm font-medium text-slate-600 md:flex">
+            <a href="#workspace">Workspace</a>
+            <a href="#workflow">How it works</a>
+            <a href="#features">Capabilities</a>
+          </nav>
+          <div className="flex items-center gap-3">
+            <ThemeToggle />
+            <Link
+              href="/login"
+              className="rounded-xl px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-100"
+            >
+              Sign in
+            </Link>
+            <Link
+              href="/register"
+              className="btn-primary flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold"
+            >
+              Get started <ArrowRight size={16} />
+            </Link>
+          </div>
         </div>
       </header>
       <section className="relative mx-auto grid max-w-7xl items-center gap-14 px-6 pb-24 pt-16 lg:grid-cols-[1.05fr_.95fr] lg:pt-24">
